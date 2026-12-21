@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.28.0
+
+- **Z-Image Turbo** can start from a picture of your own. Set **Mode** to **From a picture**, drop or paste the picture, and describe what it should become. **How far to move from your picture** sets the denoise (0.3–0.5 stays close, 0.6–0.75 restyles, 0.85+ borrows only colour and layout). By default the result keeps your picture's shape at the Width × Height pixel count; **Size from a picture** in More settings can crop to Width × Height instead.
+- Pipelines and Node Canvas can now hand a picture to Z-Image Turbo, which switches to From a picture. A first stage always runs in Create.
+- Sending a picture to a tool that only takes one in some modes (gallery **Use**, MIDI SEND, or Ctrl+V) now switches that tool into its picture mode, so Qwen Image 2.1 goes to Edit and MiniMax H3 to Animate a still instead of hiding the picture.
+- Live Canvas, Night Shift and Fill keep using Z-Image in Create mode.
+
 ## 1.27.1
 
 - Tool names drop the "i2": **Roto**, **Cutter**, **OMNI**, **SHOWRUNNER**, **MICRODRAMA** and **Agent** (was i2 Agent). Nothing else changes; saved settings and gallery items carry over.
