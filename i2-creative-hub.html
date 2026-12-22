@@ -1026,7 +1026,7 @@ const BRAND={
   name:'i2 interactive Creative Hub',         // browser tab + about
   title:'interactive creative hub',           // boot-screen subtitle
   credit:'Made by Ian × Claude',              // footer / about line
-  version:'1.27.1',                            // shown in the connection panel + logo tooltip
+  version:'1.28.0',                            // shown in the connection panel + logo tooltip
   accent:'',                                  // '' = default teal; or a hex like '#4DD8C0'
   server:''                                   // '' = use the built-in default; or 'http://gpu-host:8188'
 };
@@ -1064,7 +1064,7 @@ const MODULES=[
   {id:'pipe-microdrama',name:'MICRODRAMA',category:'pipeline',catLabel:'Workflows',icon:'\u25af',noTemp:true,notesOut:true,notesNodes:['37','25'],notesTitle:'Story so far, for the next episode',desc:'Vertical micro-drama episodes \u2014 script, cover, shots, a narrator, captions and a score, with a running story you carry into the next one',color:'var(--cat-pipeline)',outputType:'video',simple:[{id:'idea',type:'textarea',label:'Idea',placeholder:'a lighthouse keeper alone on a rock through one storm night discovers that every keeper before him was taken by something from the sea'},{id:'llm',type:'toggle',label:'LLM writes the script',default:true,rerender:true},{id:'script',type:'textarea',label:'Your script',placeholder:'TITLE: The Keeper\u2019s Debt\nCAST: a gaunt lighthouse keeper in a yellow oilskin\nWORLD: a lighthouse on a black rock in a night storm\nSOUND: tense low strings over storm wind\nSHOT 1: close on the keeper\u2019s eyes lit by a lantern\nVO 1: Three nights ago, the sea started knocking.\nNEXT: \u2026',showIf:{field:'llm',truthy:false}},{id:'episode',type:'number',label:'Episode number',default:1},{id:'sofar',type:'textarea',label:'Story so far (paste the NEXT line from the last episode)',placeholder:'Nothing yet. This is the first episode.'},{id:'shots',type:'slider',label:'Shots',min:3,max:30,step:1,default:17}],advanced:[{id:'voice',type:'textarea',label:'Narrator voice',default:'A low, weathered male narrator in his fifties. Tense and intimate, close to the microphone, speaking at a brisk, urgent pace.'},{id:'style',type:'text',label:'Style added to every shot',default:'vertical cinematic film still, shallow depth of field, moody practical lighting, rich detail, no text'},{id:'w',type:'slider',label:'Width',min:384,max:1536,step:64,default:576},{id:'h',type:'slider',label:'Height',min:512,max:2048,step:64,default:1024},{id:'secs',type:'slider',label:'Seconds per shot',min:1.5,max:8,step:0.5,default:3.5},{id:'fps',type:'slider',label:'FPS',min:12,max:60,step:1,default:24},{id:'cast',type:'toggle',label:'Cast description in every shot',default:true},{id:'captions',type:'toggle',label:'Burn in captions',default:true,rerender:true},{id:'capsize',type:'slider',label:'Caption size',min:6,max:20,step:0.5,default:11,showIf:{field:'captions',truthy:true}},{id:'music',type:'slider',label:'Music volume dB',min:-24,max:6,step:1,default:0},{id:'match',type:'slider',label:'Colour match to the cover',min:0,max:1,step:0.05,default:0.5},{id:'vmp',type:'slider',label:'Video megapixels',min:0.25,max:2,step:0.05,default:0.5},{id:'sharp',type:'toggle',label:'Keep the subject sharp (BiRefNet matte)',default:true},{id:'_s1',type:'section',label:'Camera & lens'},{id:'move',type:'slider',label:'Camera move %',min:0,max:15,step:0.5,default:2.5},{id:'zoom',type:'slider',label:'Camera zoom %',min:0,max:30,step:0.5,default:8},{id:'protect',type:'slider',label:'Subject protect %',min:0,max:100,step:5,default:100},{id:'dip',type:'slider',label:'Dip to black % (0 = hard cuts)',min:0,max:100,step:5,default:0},{id:'focus',type:'slider',label:'Focus depth (0 near, 1 far)',min:0,max:1,step:0.05,default:0.5},{id:'dof',type:'slider',label:'Depth-of-field blur px',min:0,max:40,step:1,default:8},{id:'grain',type:'slider',label:'Grain %',min:0,max:30,step:0.5,default:5},{id:'vig',type:'slider',label:'Vignette %',min:0,max:100,step:1,default:30},{id:'chroma',type:'slider',label:'Chromatic aberration px',min:0,max:10,step:0.25,default:1.5},{id:'_s2',type:'section',label:'Look'},{id:'i2look',type:'toggle',label:'i2 look LoRA (used when installed)',default:true,rerender:true},{id:'lookstr',type:'slider',label:'i2 look strength',min:0,max:1.5,step:0.05,default:0.6,showIf:{field:'i2look',truthy:true}},{id:'loras',type:'lorastack',label:'More LoRAs'},{id:'seed',type:'number',label:'Seed',default:0}],requiresImage:false},
   {id:'pipe-episode',name:'World Builder',category:'pipeline',catLabel:'Workflows',icon:'\u29c9',desc:'Set up a world once \u2014 its places, people, look and rules \u2014 then script it into shots, chained takes and one finished file',color:'var(--cat-pipeline)',outputType:'video',episode:true},
   {id:'prompt-camera',name:'Camera Angle',category:'prompt',catLabel:'Prompt Helpers',icon:'◎',desc:'Adds camera angles and lens looks to your prompt',color:'var(--cat-prompt)',outputType:'text',simple:[{id:'horizontal',type:'slider',label:'Horizontal Angle',min:0,max:360,default:84},{id:'vertical',type:'slider',label:'Vertical Angle',min:0,max:90,default:52},{id:'zoom',type:'slider',label:'Zoom',min:1,max:10,step:0.5,default:3.5}],advanced:[{id:'default_prompts',type:'toggle',label:'Default Prompts',default:true}],requiresImage:false,hasViz:true},
-  {id:'img-zturbo',name:'Z-Image Turbo',category:'image',catLabel:'Image Generation',icon:'↯',desc:'Type what you want, get a picture in seconds',color:'var(--cat-image)',outputType:'image',simple:[{id:'prompt',type:'textarea',label:'Prompt',placeholder:'Describe what you want to generate…'}],advanced:[{id:'_q',type:'presetbar',label:'Quality'},{id:'loras',type:'lorastack',label:'LoRA Stack'},{id:'variant',type:'select',label:'Model Variant',options:['bf16 (quality)','int8 (low VRAM)'],default:'bf16 (quality)',noLive:true},{id:'sampler',type:'select',label:'Sampler',options:['euler','res_multistep'],default:'euler'},{id:'seed',type:'number',label:'Seed',default:0},{id:'steps',type:'slider',label:'Steps',min:1,max:12,default:4},{id:'width',type:'number',label:'Width',default:1024},{id:'height',type:'number',label:'Height',default:1024}],requiresImage:false},
+  {id:'img-zturbo',name:'Z-Image Turbo',category:'image',catLabel:'Image Generation',icon:'↯',desc:'Type what you want, get a picture in seconds — or start from a picture of your own',color:'var(--cat-image)',outputType:'image',simple:[{id:'mode',type:'select',label:'Mode',options:['Create','From a picture'],default:'Create',noLive:true,rerender:true},{id:'image',type:'upload',label:'Reference picture',accept:'image/*',showIf:{field:'mode',equals:'From a picture'}},{id:'prompt',type:'textarea',label:'Prompt',placeholder:'Describe what you want to generate — or, from a picture, what it should become…'},{id:'ref_str',type:'slider',label:'How far to move from your picture',min:0.1,max:1,step:0.05,default:0.6,showIf:{field:'mode',equals:'From a picture'}}],advanced:[{id:'_q',type:'presetbar',label:'Quality'},{id:'ref_size',type:'select',label:'Size from a picture',options:['Match the picture','Use Width and Height (crops)'],default:'Match the picture',showIf:{field:'mode',equals:'From a picture'}},{id:'loras',type:'lorastack',label:'LoRA Stack'},{id:'variant',type:'select',label:'Model Variant',options:['bf16 (quality)','int8 (low VRAM)'],default:'bf16 (quality)',noLive:true},{id:'sampler',type:'select',label:'Sampler',options:['euler','res_multistep'],default:'euler'},{id:'seed',type:'number',label:'Seed',default:0},{id:'steps',type:'slider',label:'Steps',min:1,max:12,default:4},{id:'width',type:'number',label:'Width',default:1024},{id:'height',type:'number',label:'Height',default:1024}],requiresImage:false,requiresImageWhen:{field:'mode',equals:'From a picture'}},
   
   {id:'img-style',name:'Composition & Style',category:'image',catLabel:'Image Generation',icon:'▨',desc:'Copies the layout of one image into a brand new one',color:'var(--cat-image)',outputType:'image',simple:[{id:'image',type:'upload',label:'Reference Image',accept:'image/*'},{id:'prompt',type:'textarea',label:'Style Prompt',placeholder:'Describe the style…'}],advanced:[{id:'seed',type:'number',label:'Seed',default:0},{id:'control_str',type:'slider',label:'Control Strength',min:0,max:1,step:0.05,default:1},{id:'low_thresh',type:'slider',label:'Canny Low',min:0,max:1,step:0.01,default:0.1},{id:'high_thresh',type:'slider',label:'Canny High',min:0,max:1,step:0.01,default:0.32},{id:'steps',type:'slider',label:'Steps',min:1,max:20,default:9},{id:'lora',type:'select',label:'LoRA (optional)',options:['None'],default:'None',loraPick:true},{id:'lora_str',type:'slider',label:'LoRA Strength',min:0,max:2,step:0.05,default:1}],requiresImage:true},
   
@@ -2131,6 +2131,10 @@ function needsImage(mod,vals){
   return String(v)===String(c.equals);
 }
 function canTakeImage(mod){return !!(mod&&(mod.requiresImage||mod.requiresImageWhen))}
+// Handing a picture to a tool that only takes one in some modes (Z-Image From a picture, Qwen 2.1 Edit)
+// switches it to that mode, so the picture isn't set behind a hidden field and ignored.
+function _toImageMode(mod){const w=mod&&mod.requiresImageWhen;if(!w||needsImage(mod))return false;
+  const fv=S.formValues[mod.id]=S.formValues[mod.id]||{};fv[w.field]=Array.isArray(w.in)?w.in[0]:w.equals;return true}
 async function generateModule(moduleId){
   {const _m=MODULES.find(x=>x.id===moduleId);if(_m&&(_m.agent||_m.episode||_m.promptLab||_m.importer||_m.nightShift||_m.liveCanvas||_m.canvas||_m.graph||_m.stage||_m.isGallery||_m.isSettings||_m.guide))return;}
   const mod=MODULES.find(m=>m.id===moduleId);if(!mod)return;
@@ -2573,7 +2577,17 @@ case 'img-zturbo':{const lora=v.lora||'None';
   if(lora!=='None'){wf['10']={class_type:'LoraLoaderModelOnly',inputs:{model:['4',0],lora_name:lora,strength_model:v.lora_str??0.85}};base='10'}
   // FIX: AuraFlow shift now applies on the LoRA path too (was skipped — LoRA renders sampled differently for no reason)
   wf['5']={class_type:'ModelSamplingAuraFlow',inputs:{model:[base,0],shift:3}};
-  wf['8']={class_type:'KSampler',inputs:{model:['5',0],positive:['6',0],negative:['7',0],latent_image:['3',0],seed,control_after_generate:'randomize',steps:v.steps??4,cfg:1,sampler_name:v.sampler??'euler',scheduler:'simple',denoise:1}};
+  // From a picture: encode the reference instead of starting from noise. Denoise = how far to move from it.
+  // "Match the picture" keeps its shape at the Width × Height pixel count; the other option crops to Width × Height.
+  const ref=v.mode==='From a picture'&&S.uploadedFiles[mod.id]?.comfyName;let lat=['3',0],dn=1;
+  if(ref){const W=v.width??1024,H=v.height??1024;
+    wf['12']={class_type:'LoadImage',inputs:{image:ref}};
+    wf['13']=v.ref_size==='Use Width and Height (crops)'
+      ?{class_type:'ImageScale',inputs:{image:['12',0],upscale_method:'lanczos',width:W,height:H,crop:'center'}}
+      :{class_type:'ImageScaleToTotalPixels',inputs:{image:['12',0],upscale_method:'lanczos',megapixels:Math.round(W*H/1e4)/100,resolution_steps:16}};
+    wf['14']={class_type:'VAEEncode',inputs:{pixels:['13',0],vae:['2',0]}};
+    delete wf['3'];lat=['14',0];dn=Math.min(1,Math.max(0.05,v.ref_str??0.6))}
+  wf['8']={class_type:'KSampler',inputs:{model:['5',0],positive:['6',0],negative:['7',0],latent_image:lat,seed,control_after_generate:'randomize',steps:v.steps??4,cfg:1,sampler_name:v.sampler??'euler',scheduler:'simple',denoise:dn}};
   wf['9']={class_type:'VAEDecode',inputs:{samples:['8',0],vae:['2',0]}};
   wf['11']={class_type:'SaveImage',inputs:{images:['9',0],filename_prefix:'z-image-turbo'}};break;}
 
@@ -4061,8 +4075,8 @@ const MODULE_HELP={
   tips:['Each shot is its own render, so time grows with Shots × Frames per shot.','Colour match pulls every shot toward the key art so the film holds together.','Hi-res pass on every shot looks better and is much slower.','Everything is saved to output/i2_showrunner.']},
  'pipe-microdrama':{how:['Write an idea, set the Episode number, and paste the story so far (episode 1 can leave it blank).','Generate. You get the script, a cover, a still per shot, a narrated vertical episode with captions and music, and the soundtrack on its own.','When it finishes, press Carry into the next episode: the story so far and the episode number fill in for you.'],
   tips:['Needs the Qwen3-TTS node pack (flybirdxx) for the narrator. Its 1.7B VoiceDesign model downloads on first use. Keep transformers below 5.0 or the pack fails to load.','Describe the narrator in More settings › Narrator voice; Qwen3-TTS designs a voice from that sentence.','Cast description in every shot keeps the lead looking the same from shot to shot.','Everything is saved to output/i2_micro.']},
- 'img-zturbo':{how:['Type what you want to see in Prompt.','Pick a size with the ratio buttons under the prompt.','Hit Generate. Four steps takes a few seconds on an 8GB card.'],
-  tips:['Write it like a photo caption: subject, place, light, lens. Z-Image follows plain sentences well.','Stay at 4 steps for drafts; 6–8 in More settings adds finer detail.','Switch Model Variant to int8 if you run out of VRAM.','Lock a Seed you like, then change one word at a time to steer it.','LoRA Stack in More settings layers style LoRAs — keep strengths between 0.6 and 1.0.']},
+ 'img-zturbo':{how:['Type what you want to see in Prompt.','Pick a size with the ratio buttons under the prompt.','Hit Generate. Four steps takes a few seconds on an 8GB card.','To start from your own picture, set Mode to From a picture, drop it in (or paste it), and describe what it should become.'],
+  tips:['Write it like a photo caption: subject, place, light, lens. Z-Image follows plain sentences well.','Stay at 4 steps for drafts; 6–8 in More settings adds finer detail.','Switch Model Variant to int8 if you run out of VRAM.','Lock a Seed you like, then change one word at a time to steer it.','LoRA Stack in More settings layers style LoRAs — keep strengths between 0.6 and 1.0.','From a picture: 0.3–0.5 keeps the layout and faces close, 0.6–0.75 restyles it, 0.85+ only borrows the colours and composition. Use 8 steps here for cleaner detail.','From a picture keeps your photo’s shape by default; the ratio buttons then only set how many pixels. For exact faces or small edits, Qwen Image 2.1 Edit holds identity better.']},
  'img-krea2':{how:['Describe the picture in Prompt.','Choose an Aspect Ratio in More settings if you don’t want square.','Generate.'],
   tips:['Krea 2 is tuned for aesthetic photos and illustration — short, specific prompts work well.','Leave CFG at 1 and Steps at 8; that’s what the turbo model was trained for.','Using a style LoRA? Put its trigger words in LoRA Trigger Words so you don’t have to retype them.','The int8 variant uses less VRAM with very little quality loss.']},
  'img-mage':{how:['Type a prompt.','Pick Aspect Ratio and Megapixels in More settings (1 MP is the sweet spot).','Generate — it’s a four-step model.'],
@@ -4868,7 +4882,7 @@ function _nsRerender(){if(S.activeModule==='night-shift'){const mc=document.getE
 function nsLog(t){const s=NS.session;if(!s)return;s.log=(s.log||[]).concat([{t:Date.now(),m:t}]).slice(-40);_nsSave();_nsRerender()}
 // a tool's current settings as typed values (the same base the pipelines use, numbers as numbers)
 function _fxBase(mod){
-  const v=pipeVals(mod,null,0);delete v.prompt;delete v.seed;if(mod.id==='img-qwen21')v.mode='Create';if(mod.id==='img-sensenova'&&!['Create','Think'].includes(v.mode))v.mode='Create';
+  const v=pipeVals(mod,null,0);delete v.prompt;delete v.seed;if(mod.id==='img-qwen21'||mod.id==='img-zturbo')v.mode='Create';if(mod.id==='img-sensenova'&&!['Create','Think'].includes(v.mode))v.mode='Create';
   for(const c of [...(mod.simple||[]),...(mod.advanced||[])]){if(v[c.id]===undefined)continue;
     if(c.type==='number'||c.type==='slider'||c.type==='knob'){const n=parseFloat(v[c.id]);if(Number.isFinite(n))v[c.id]=n}
     else if(c.type==='toggle'&&typeof v[c.id]==='string')v[c.id]=v[c.id]==='true'}
@@ -5386,7 +5400,9 @@ document.addEventListener('paste',e=>{
   const f=files[0];const named=new File([f],f.name&&f.name!=='image.png'?f.name:'pasted_'+Date.now()+'.png',{type:f.type});
   if(S.activeModule==='img-livecanvas'&&typeof lcLoadFile==='function'){e.preventDefault();lcLoadFile(named);return}
   const mod=MODULES.find(m=>m.id===S.activeModule);if(!mod)return;
-  const _all=[...(mod.simple||[]),...(mod.advanced||[])];const _allUps=_all.filter(c=>c.type==='upload'&&!/video/.test(c.accept||''));const ups=_allUps.filter(c=>!c.showIf||_showIf(c.showIf,S.formValues[mod.id]||{},_all));if(_allUps.length&&!ups.length)return;
+  const _all=[...(mod.simple||[]),...(mod.advanced||[])];const _allUps=_all.filter(c=>c.type==='upload'&&!/video/.test(c.accept||''));let ups=_allUps.filter(c=>!c.showIf||_showIf(c.showIf,S.formValues[mod.id]||{},_all));
+  if(_allUps.length&&!ups.length&&mod.requiresImageWhen){saveFormValues(mod);if(_toImageMode(mod)){renderModule(mod.id);ups=_allUps.filter(c=>!c.showIf||_showIf(c.showIf,S.formValues[mod.id]||{},_all))}}
+  if(_allUps.length&&!ups.length)return;
   if(!ups.length){if(canTakeImage(mod)){e.preventDefault();processFile(named,mod.id);showToast('Pasted into '+mod.name,'success')}return}
   const keyOf=c=>c.slot?mod.id+'::'+c.id:mod.id;
   const free=ups.find(c=>{const u=S.uploadedFiles[keyOf(c)];return !(u&&(u.dataUrl||u.file||u.comfyName))})||ups[0];
@@ -7312,6 +7328,8 @@ function pipeVals(mod,stage,seed){
   // modules that take an image only in some modes (Qwen 2.1 Edit, H3 Animate)
   // switch to that mode when a previous stage hands them an image
   const w=mod.requiresImageWhen;if(w&&stage&&stage._fromPrev)out[w.field]=Array.isArray(w.in)?w.in[0]:w.equals;
+  // …and a first stage, which has nothing to hand it, goes back to its own default mode (Z-Image Create)
+  else if(w&&stage&&needsImage(mod,out))out[w.field]=base[w.field];
   return out;
 }
 
@@ -7701,7 +7719,9 @@ function useAsSource(idx,targetMid){
       // FIX: comfyName stays null — output files don't live in ComfyUI's input dir, so the
       // image must be re-uploaded on the next Generate (the old code skipped the upload and broke LoadImage)
       S.uploadedFiles[mid]={file,dataUrl:e.target.result,comfyName:null};
-      if(targetMid)selectModule(mid);else renderModule(mid);
+      if(S.activeModule===mid)saveFormValues(mod); // keep edits on screen before the mode switch
+      _toImageMode(mod);
+      if(targetMid&&S.activeModule!==mid)selectModule(mid);else renderModule(mid);
       showToast('Image set as source','success');
     };
     reader.readAsDataURL(blob);
