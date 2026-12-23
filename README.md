@@ -48,15 +48,17 @@ The hub opens with a **Starter** lineup: one strong tool per job. Everything els
 | Image | **Z-Image Turbo** | Type what you want, get a picture in seconds |
 | Image | **Composition & Style** | Copies the layout of one image into a brand new one |
 | Image | **Krea 2 Turbo** | High quality picture maker with style looks built in |
-| Video | **MiniMax H3** | Video with sound built in — from text, a still, references, keyframes or a motion video |
+| Video | **MiniMax H3** | Video with sound built in — from text, a still, references, keyframes or a motion video, or swap who is in a clip |
 | Video | **Video Upscale** | Makes a video bigger and cleaner, keeps the sound |
 | Video | **RTX Video Finish** | Upscale, clean up and convert video to HDR on your NVIDIA card — keeps the sound |
-| Audio | **Music** | Full songs with vocals — YuE2 for real song structure, ACE-Step for fast drafts |
+| Audio | **Music** | Full songs with vocals, new versions of a song you have, or a quick draft — YuE2, ACE Music Flash and ACE-Step |
 | Audio | **Stable Audio 3** | Type a description, get music or sound effects |
+| Upscale | **Kandinsky Upscale** | Enlarge and restore a picture, with a slider for how much it may invent (ComfyUI 0.50+) |
 | Upscale | **SeedVR2 Upscale** | One-step AI upscale that rebuilds real detail (INT8, low VRAM) |
 | Upscale | **Creative Upscale** | Makes your picture bigger and invents extra detail as it grows |
 | Upscale | **RTX Fast Upscale** | Instant upscale, denoise or deblur on your NVIDIA card |
 | 3D | **3D Model** | A picture becomes a textured 3D model — or feed it a turnaround sheet for true sides and back |
+| 3D | **Materials** | A photo or a few words become a 3D material: color, normal, height, roughness and occlusion maps, with a 3D preview (ComfyUI 0.49+) |
 | 3D | **Motion Capture** | Film a person, get an animated 3D body file plus an overlay video |
 | Tools | **Image Maps** | Pull depth, surface normals, true color, pose or edges out of any picture |
 | Tools | **Background Remover** | Erases the background and saves a transparent PNG |
@@ -76,6 +78,7 @@ The hub opens with a **Starter** lineup: one strong tool per job. Everything els
 | Image | **Mage Flow Turbo** | Four-step picture maker — quick and easy on VRAM |
 | Image | **Mage Flow Edit** | Upload a photo, say what to change — four steps |
 | Image | **Krea 2 Style Reference** | Give it a picture to copy the look from, then describe a new scene |
+| Image | **Ideogram 4.6** | Posters, logos and lettering that spell correctly — make a picture or edit one, with its own prompt writer (ComfyUI 0.48+, needs a Hugging Face sign-in) |
 | Image | **SenseNova U1.6** | One model that draws, reasons, writes and edits — posters with real text, illustrated answers, questions about a picture (ComfyUI 0.46+) |
 | Image | **Anima** | Makes anime style pictures from your words |
 | Video | **Frame Interpolation** | Smooths choppy video or makes clean slow motion |

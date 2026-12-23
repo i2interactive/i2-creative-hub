@@ -1,6 +1,6 @@
 # Install guide
 
-This gets the i2 interactive Creative Hub (1.24.0) running against your own ComfyUI. Plan on about an hour, most of it downloading models. You only need the models for the tools you use. **Settings › Downloads › Find what's missing** lists what your active tools still need and downloads it for you; every tool's **Check my install** does the same for that tool.
+This gets the i2 interactive Creative Hub (1.29.0) running against your own ComfyUI. Plan on about an hour, most of it downloading models. You only need the models for the tools you use. **Settings › Downloads › Find what's missing** lists what your active tools still need and downloads it for you; every tool's **Check my install** does the same for that tool.
 
 ## 1. What you need
 
@@ -79,14 +79,14 @@ Most links go to the official Comfy-Org repackaged files. Where a tool offers va
 | `pixal3d_int8_convrot.safetensors` | `models/diffusion_models` | 3D Model | [download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_int8_convrot.safetensors) |
 | `pixal3d_multiview_int8_convrot.safetensors` | `models/diffusion_models` | 3D Model (only with Turnaround sheet) | [download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors) |
 | `qwen_image_2.1_int8_convrot.safetensors` | `models/diffusion_models` | Qwen Image 2.1 | [download](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors) |
-| `qwen_image_edit_2509_int8_convrot.safetensors` | `models/diffusion_models` | Image Maps | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/diffusion_models/qwen_image_edit_2509_int8_convrot.safetensors) |
+| `qwen_image_edit_2509_int8_convrot.safetensors` | `models/diffusion_models` | Image Maps; Materials | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/diffusion_models/qwen_image_edit_2509_int8_convrot.safetensors) |
 | `rt_detr_v4-x-hgnet_fp32.safetensors` | `models/diffusion_models` | Image Maps (only with Pose); MiniMax H3 (only with Follow motion); Motion Capture | [download](https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp32.safetensors) |
 | `seedvr2_3b_int8_convrot.safetensors` | `models/diffusion_models` | SeedVR2 Upscale; Video Upscale (only with AI detail (SeedVR2)) | [download](https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors) |
 | `z_image_turbo_bf16.safetensors` | `models/diffusion_models` | Composition & Style; Creative Upscale; Z-Image Turbo | [download](https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors) |
 | `z_image_turbo_int8_convrot.safetensors` | `models/diffusion_models` | Z-Image Turbo (only with int8 (low VRAM)) | [download](https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors) |
-| `marigold_v2_albedo_conditioning.safetensors` | `models/embeddings` | Image Maps (only with Albedo (true color)) | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/embeddings/marigold_v2_albedo_conditioning.safetensors) |
-| `marigold_v2_depth_conditioning.safetensors` | `models/embeddings` | Image Maps | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/embeddings/marigold_v2_depth_conditioning.safetensors) |
-| `marigold_v2_normals_conditioning.safetensors` | `models/embeddings` | Image Maps (only with Surface normals) | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/embeddings/marigold_v2_normals_conditioning.safetensors) |
+| `marigold_v2_albedo_conditioning.safetensors` | `models/embeddings` | Image Maps (only with Albedo (true color)); Materials | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/embeddings/marigold_v2_albedo_conditioning.safetensors) |
+| `marigold_v2_depth_conditioning.safetensors` | `models/embeddings` | Image Maps; Materials | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/embeddings/marigold_v2_depth_conditioning.safetensors) |
+| `marigold_v2_normals_conditioning.safetensors` | `models/embeddings` | Image Maps (only with Surface normals); Materials | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/embeddings/marigold_v2_normals_conditioning.safetensors) |
 | `moge_2_vitl_normal_fp16.safetensors` | `models/geometry_estimation` | 3D Model; Motion Capture | [download](https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors) |
 | `marigold_v2_albedo.safetensors` | `models/loras` | Image Maps (only with Albedo (true color)) | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/loras/marigold_v2_albedo.safetensors) |
 | `marigold_v2_depth_log_stage2.safetensors` | `models/loras` | Image Maps | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/loras/marigold_v2_depth_log_stage2.safetensors) |
@@ -106,15 +106,32 @@ Most links go to the official Comfy-Org repackaged files. Where a tool offers va
 | `ace_1.5_vae.safetensors` | `models/vae` | Music (only with Quick (ACE-Step)) | [download](https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/vae/ace_1.5_vae.safetensors) |
 | `ae.safetensors` | `models/vae` | Composition & Style; Creative Upscale; Z-Image Turbo | [download](https://huggingface.co/Comfy-Org/HiDream-I1_ComfyUI/resolve/main/split_files/vae/ae.safetensors?download=true) |
 | `ema_vae_fp16.safetensors` | `models/vae` | SeedVR2 Upscale; Video Upscale (only with AI detail (SeedVR2)) | [search Hugging Face](https://huggingface.co/models?search=ema_vae_fp16) |
-| `marigold_v2_albedo_vae.safetensors` | `models/vae` | Image Maps (only with Albedo (true color)) | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/vae/marigold_v2_albedo_vae.safetensors) |
-| `marigold_v2_depth_log_stage2_vae.safetensors` | `models/vae` | Image Maps | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/vae/marigold_v2_depth_log_stage2_vae.safetensors) |
-| `marigold_v2_normals_vae.safetensors` | `models/vae` | Image Maps (only with Surface normals) | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/vae/marigold_v2_normals_vae.safetensors) |
+| `marigold_v2_albedo_vae.safetensors` | `models/vae` | Image Maps (only with Albedo (true color)); Materials | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/vae/marigold_v2_albedo_vae.safetensors) |
+| `marigold_v2_depth_log_stage2_vae.safetensors` | `models/vae` | Image Maps; Materials | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/vae/marigold_v2_depth_log_stage2_vae.safetensors) |
+| `marigold_v2_normals_vae.safetensors` | `models/vae` | Image Maps (only with Surface normals); Materials | [download](https://huggingface.co/Comfy-Org/marigold-v2-0/resolve/main/vae/marigold_v2_normals_vae.safetensors) |
 | `minimax_h3_audio_vae_fp32.safetensors` | `models/vae` | MiniMax H3 | [download](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) |
 | `minimax_h3_video_vae_int8_convrot.safetensors` | `models/vae` | MiniMax H3 | [download](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) |
 | `qwen_image_2.1_vae_bf16.safetensors` | `models/vae` | Qwen Image 2.1 | [download](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors) |
 | `qwen_image_vae.safetensors` | `models/vae` | Krea 2 Turbo | [download](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) |
 | `trellis_2_shape_vae_bf16.safetensors` | `models/vae` | 3D Model | [download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) |
 | `trellis_2_texture_vae_bf16.safetensors` | `models/vae` | 3D Model | [download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_texture_vae_bf16.safetensors) |
+| `sheetsage2_bf16.safetensors` | `models/audio_encoders` | Music (only with Cover a song) | [download](https://huggingface.co/Comfy-Org/YuE2/resolve/main/audio_encoders/sheetsage2_bf16.safetensors) |
+| `birefnet_v2_dis5k_bf16.safetensors` | `models/background_removal` | Background Remover (only with Fine detail) | [download](https://huggingface.co/Comfy-Org/BiRefNet-v2/resolve/main/background_removal/birefnet_v2_dis5k_bf16.safetensors) |
+| `birefnet_v2_hrsod_bf16.safetensors` | `models/background_removal` | Background Remover (only with Large picture) | [download](https://huggingface.co/Comfy-Org/BiRefNet-v2/resolve/main/background_removal/birefnet_v2_hrsod_bf16.safetensors) |
+| `birefnet_v2_cod_bf16.safetensors` | `models/background_removal` | Background Remover (only with Hard to see) | [download](https://huggingface.co/Comfy-Org/BiRefNet-v2/resolve/main/background_removal/birefnet_v2_cod_bf16.safetensors) |
+| `birefnet_v2_lite_dis5k_bf16.safetensors` | `models/background_removal` | Background Remover (only with Quick) | [download](https://huggingface.co/Comfy-Org/BiRefNet-v2/resolve/main/background_removal/birefnet_v2_lite_dis5k_bf16.safetensors) |
+| `ace_music_v1_flash_int8_convrot.safetensors` | `models/checkpoints` | Music (only with Long song or Cover a song) | [download](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors) |
+| `relayvsr_x2_lightx2v_int8_convrot.safetensors` | `models/diffusion_models` | Video Upscale (only with Restore 2×) | [download](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) |
+| `relayvsr_x4_int8_convrot.safetensors` | `models/diffusion_models` | Video Upscale (only with Restore 4×) | [download](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x4_int8_convrot.safetensors) |
+| `Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors` | `models/diffusion_models` | Kandinsky Upscale | [download](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-INT8-ConvRot/resolve/main/Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors) |
+| `comfy_tatami_basecolor.safetensors` | `models/loras` | Materials | [download](https://huggingface.co/Comfy-Org/Comfy-Tatami/resolve/main/loras/comfy_tatami_basecolor.safetensors) |
+| `comfy_tatami_normal.safetensors` | `models/loras` | Materials | [download](https://huggingface.co/Comfy-Org/Comfy-Tatami/resolve/main/loras/comfy_tatami_normal.safetensors) |
+| `comfy_tatami_height.safetensors` | `models/loras` | Materials | [download](https://huggingface.co/Comfy-Org/Comfy-Tatami/resolve/main/loras/comfy_tatami_height.safetensors) |
+| `comfy_tatami_roughness.safetensors` | `models/loras` | Materials | [download](https://huggingface.co/Comfy-Org/Comfy-Tatami/resolve/main/loras/comfy_tatami_roughness.safetensors) |
+| `comfy_tatami_ao.safetensors` | `models/loras` | Materials | [download](https://huggingface.co/Comfy-Org/Comfy-Tatami/resolve/main/loras/comfy_tatami_ao.safetensors) |
+| `h3_character_swap_v1.5.safetensors` | `models/loras` | MiniMax H3 (only with Swap a character) | [download](https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/main/h3_character_swap_v1.5.safetensors) |
+| `relayvsr_flash_vae_x2_fp32.safetensors` | `models/vae` | Video Upscale (only with Restore 2×) | [download](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) |
+| `relayvsr_flash_vae_x4_fp32.safetensors` | `models/vae` | Video Upscale (only with Restore 4×) | [download](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x4_fp32.safetensors) |
 
 ### Tools that are off by default
 
@@ -154,6 +171,8 @@ LTX-2.5 is free for companies under $10M a year in revenue; above that it needs 
 | `ltx-2.5-video-vae-bf16.safetensors` | `models/vae` | [download](https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-bf16.safetensors) |
 | `ltx-2.5-audio-vae-bf16.safetensors` | `models/vae` | [download](https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-audio-vae-bf16.safetensors) |
 | `gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors` | `models/text_encoders` | [download](https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors) |
+| `ideogram_4.6_int8_convrot.safetensors` | `models/diffusion_models` | Ideogram 4.6 | [sign in and download](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/diffusion_models/ideogram_4.6_int8_convrot.safetensors) |
+| `qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors` | `models/loras` | Ideogram 4.6 | [sign in and download](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors) |
 
 ### OMNI, SHOWRUNNER and MICRODRAMA
 
