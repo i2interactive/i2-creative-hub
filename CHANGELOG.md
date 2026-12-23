@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.29.0
+
+ComfyUI's newest free templates, as tools.
+
+- **Materials** (new, 3D): Comfy Tatami turns a photo or a few words into base color, normal, height, roughness and ambient occlusion maps, named and ready for Blender, Unity or Unreal. Words use Z-Image Turbo for the first picture, so the template's second 45 GB model isn't needed. **View the material in 3D** shows the maps on a lit sphere, cube or floor. Needs ComfyUI 0.49.
+- **Music**: **Long song (ACE Music Flash)** makes songs up to 10 minutes, and **Cover a song** keeps the tune of a track you upload and re-records everything else. Needs ComfyUI 0.49.
+- **MiniMax H3**: **Swap a character** puts the person from a picture into a clip and keeps the movement, camera and, by default, the sound.
+- **Kandinsky Upscale** (new, Upscale): enlarge or clean up a picture, with a Creativity slider. Needs ComfyUI 0.50.
+- **Video Upscale**: **Restore (RelayVSR)** at 2× or 4×. Every method can now do just part of a clip.
+- **Ideogram 4.6** (new, Image): lettering, posters and edits, with its own prompt writer. The files need a Hugging Face sign-in and Ideogram's licence. Needs ComfyUI 0.48.
+- **Background Remover**: four BiRefNet v2 cut-outs (fine detail, 2K, hard to see, quick) and an Edge control. The v2 models need ComfyUI 0.48.
+- **Template Import** marks templates the hub already has a tool for and opens that tool in the right mode.
+- **A quieter look**: brighter small text, header buttons without boxes, a calmer On air panel and tool form, finer TV scanlines, and the channel's own color under the pointer in lists. The moving background is unchanged, with a light shade behind the words.
+
+Fixes
+
+- **Background Remover** made the subject transparent and kept the background. It now keeps the subject. The cutout in **OMNI** had the same fault.
+- With current ComfyUI, the clip you uploaded to a video tool showed up in the Gallery as a result, and World Builder could pick it up instead of the finished shot.
+- The hub failed to start when opened over plain http from another machine on your network.
+
 ## 1.28.0
 
 - **Z-Image Turbo** can start from a picture of your own. Set **Mode** to **From a picture**, drop or paste the picture, and describe what it should become. **How far to move from your picture** sets the denoise (0.3–0.5 stays close, 0.6–0.75 restyles, 0.85+ borrows only colour and layout). By default the result keeps your picture's shape at the Width × Height pixel count; **Size from a picture** in More settings can crop to Width × Height instead.
