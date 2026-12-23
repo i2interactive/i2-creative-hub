@@ -2196,7 +2196,7 @@ async function generateModule(moduleId){
       if(_jobs)vv.prompt=_jobs[i]; // inject resolved prompt (arrays/wildcards/dynamic/styles)
       // Resolve the seed NOW so it's both used and recorded (random → fresh per batch item; explicit → varies by i)
       vv.seed=(typeof vv.seed==='number'&&vv.seed>0)?(n>1?vv.seed+i:vv.seed):rnd();
-      const wf=buildWorkflow(mod,vv);
+      const wf=buildWorkflow(mod,vv);for(const k in wf)if(CORE_NODE_SINCE[wf[k].class_type])needCore(wf[k].class_type);
       if(i===0&&!preflight(wf))return; // missing-node guard before anything queues
       if(i===0&&!preflightModels(wf))return; // missing-model guard (friendly alert, nothing queued)
       if(i===0&&mod.requiresVideo&&!(await _videoMemOk(mod,vv)))return; // long clips: ComfyUI holds every frame in RAM
@@ -3398,13 +3398,16 @@ const LIVE_FIELDS=[
 ];
 
 function _oiOpts(spec){if(!Array.isArray(spec))return null;if(Array.isArray(spec[0]))return spec[0];if(spec[0]==='COMBO'&&spec[1]&&Array.isArray(spec[1].options))return spec[1].options;return null;}
+// core nodes from recent ComfyUI releases: say "update", not "install a node"
+const CORE_NODE_SINCE={YuE2EncodeAceMusicFlashAudioCodes:['0.50','A cover, or a long song performed by YuE2,'],KandinskyImageSRScheduler:['0.50','Kandinsky Upscale'],ConditioningEmpty:['0.50','Kandinsky Upscale']};
+function needCore(ct){if(S.objectInfo&&Object.keys(S.objectInfo).length>50&&!S.objectInfo[ct]){const c=CORE_NODE_SINCE[ct];throw new Error(`${c[1]} needs ComfyUI ${c[0]} or newer${S.comfyVer?` (yours is ${S.comfyVer})`:''}`)}}
 function validateWf(wf){
  const oi=S.objectInfo;if(!oi)return null;const issues=[];
  if(!S._instCache){const inst=new Set(),base=new Set();for(const c in oi){const ins=oi[c].input||{};for(const g of['required','optional'])for(const k in(ins[g]||{})){const o=_oiOpts(ins[g][k]);if(o)for(const f of o)if(typeof f==='string'&&/\.(safetensors|gguf|pt|pth|ckpt|sft|bin)$/i.test(f)){inst.add(f);base.add(f.split(/[\\/]/).pop());}}}S._instCache={inst,base};}
  const {inst,base}=S._instCache;const mInst=n=>inst.has(n)||base.has(String(n).split(/[\\/]/).pop());
  const MK=new Set(['ckpt_name','unet_name','clip_name','vae_name','lora_name','model_name','upscale_model','style_model_name','control_net_name','clip_name1','clip_name2','clip_name3','bg_removal_name','conditioning_name','audio_encoder_name']);
  for(const nid in wf){const node=wf[nid];const ct=node.class_type;
-  if(!oi[ct]){issues.push({lvl:'err',msg:`Node '${ct}' not installed on your ComfyUI`});continue;}
+  if(!oi[ct]){issues.push({lvl:'err',msg:CORE_NODE_SINCE[ct]?`${CORE_NODE_SINCE[ct][1]} needs ComfyUI ${CORE_NODE_SINCE[ct][0]} or newer${S.comfyVer?` (yours is ${S.comfyVer})`:''}`:`Node '${ct}' not installed on your ComfyUI`});continue;}
   const sc=oi[ct].input||{};const all={...(sc.required||{}),...(sc.optional||{})};
   for(const k in(node.inputs||{})){const val=node.inputs[k];const bare=k.split('.')[0];
    if(MK.has(k)&&typeof val==='string'&&val&&!mInst(val)){const _co=_oiOpts(all[k]);if(!(_co&&_co.includes(val))){issues.push({lvl:'err',msg:`${ct}: model file '${val}' not found in your install`});}continue;}
@@ -3624,7 +3627,7 @@ function _saveHidden(){try{localStorage.setItem('i2hub_hidden',JSON.stringify([.
 function _reRenderCurrent(){try{const cur=MODULES.find(m=>m.id===S.activeModule);if(cur&&cur.isSettings)renderSettingsPage();else if(cur&&cur.isGallery)renderAssetGallery();renderDock(cur?cur.category:(S.activeCategory||'image'));renderRail();const _ac=S.activeCategory;document.querySelectorAll('#railNav .rail-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===_ac));document.querySelectorAll('#tabbar .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===_ac))}catch(_){}}
 function toggleModuleHidden(id){if(!S.hiddenModules)S.hiddenModules=new Set();S.hiddenModules.has(id)?S.hiddenModules.delete(id):S.hiddenModules.add(id);_saveHidden();const _mc=document.getElementById('moduleContent');const _y=_mc?_mc.scrollTop:0;const _wy=(typeof window!=='undefined'&&window.scrollY)||0;_reRenderCurrent();try{const m2=document.getElementById('moduleContent');if(m2)m2.scrollTop=_y;if(typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,_wy)}catch(_){}}
 async function refreshInstalled(){showToast('Re-checking your ComfyUI\u2026','info');const ok=await fetchObjectInfo();if(!ok){showToast('Could not reach ComfyUI \u2014 is it running?','error');return}_reRenderCurrent();const n=Object.values(S.modHealth||{}).filter(x=>!x.ok).length;showToast(n?('Updated \u2014 '+n+' module(s) still need models or nodes'):'Updated \u2014 everything checks out','success')}
-function computeModHealth(){if(!S.objectInfo)return;S.modHealth={};MODULES.forEach(m=>{if(m.canvas||m.graph||m.guide||m.isGallery||m.expander||m.agent||m.episode||m.promptLab||m.importer||m.nightShift||m.liveCanvas)return;try{const wf=buildWorkflow(m,{__health:true});if(!wf||!Object.keys(wf).length)return;const iss=(validateWf(wf)||[]).filter(i=>i.lvl==='err');S.modHealth[m.id]=iss.length?{ok:false,why:iss[0].msg}:{ok:true}}catch(_){}})}
+function computeModHealth(){if(!S.objectInfo)return;S.modHealth={};MODULES.forEach(m=>{if(m.canvas||m.graph||m.guide||m.isGallery||m.expander||m.agent||m.episode||m.promptLab||m.importer||m.nightShift||m.liveCanvas)return;try{const wf=buildWorkflow(m,{__health:true});if(!wf||!Object.keys(wf).length)return;const iss=(validateWf(wf)||[]).filter(i=>i.lvl==='err').sort((x,y)=>/or newer/.test(y.msg)-/or newer/.test(x.msg));S.modHealth[m.id]=iss.length?{ok:false,why:iss[0].msg}:{ok:true}}catch(_){}})}
 function renderDock(cat){
   const c=CATEGORIES.find(x=>x.id===cat);
   const _dn=MODULES.filter(m=>m.category===cat&&!isHidden(m.id)&&!m.noDock).length;
@@ -4390,7 +4393,7 @@ const MODULE_HELP={
   tips:['Fast is fine for most delivery; SeedVR2 rebuilds texture but takes much longer.','Restore is the one for old, noisy or badly compressed footage. It carries detail from frame to frame, so it flickers less.','Try 3 to 5 seconds first: set Start and Length in More settings.','Try the anime RealESRGAN model on animation.','For a 1080p target from 720p, Final Scale 1.5 is enough.']},
  'vid-interp':{how:['Upload the video.','Pick ×2 or ×4 and an output FPS in More settings.','Generate.'],
   tips:['Same speed: output FPS = source FPS × multiplier (24 × 2 = 48).','Slow motion: keep the output FPS at the source rate — ×2 then plays half speed.','Fast whip pans and hard cuts can smear; trim them out first.']},
- 'audio-music':{how:['Pick an Engine: Song (YuE2) for real song structure, Long song (ACE Music Flash) for up to 10 minutes, Cover a song to redo a track you upload, Quick (ACE-Step) for drafts.','Describe the sound in Style / Tags.','Write lyrics under [Verse], [Chorus], [Bridge] tags, then Generate.'],
+ 'audio-music':{how:['Pick an Engine: Song (YuE2) for real song structure, Long song (ACE Music Flash) for up to 10 minutes, Cover a song to redo a track you upload (ComfyUI 0.50+), Quick (ACE-Step) for drafts.','Describe the sound in Style / Tags.','Write lyrics under [Verse], [Chorus], [Bridge] tags, then Generate.'],
   tips:['Build tags and a song shape in Prompt Lab › Song sheet, then send it here.','YuE2 can now run up to 15 minutes; Max length is a ceiling, the song can end sooner.','Leave “Plan the melody first” on — the planned ABC melody keeps verses and choruses distinct.','Cover a song keeps the tune and replaces the singer, the band and, if you like, the words. Paste the lyrics you want sung. Only cover songs you have the rights to.','For ACE Music Flash, write the style as a full description: mood, tempo, singer, instruments. Style and lyrics together can be up to 4,096 characters.','No lyrics = an instrumental. Add “instrumental, no vocals” to the tags too.']},
  'audio-stable':{how:['Describe the music or sound in Audio Prompt.','Set Duration in More settings.','Generate.'],
   tips:['Name instruments, tempo and texture: “felt piano, 70 BPM, tape hiss”.','Great for sound effects and beds: “heavy rain on a tin roof, distant thunder”.','Keep a negative prompt like “distortion, clipping” for cleaner output.']},
@@ -4462,7 +4465,7 @@ try{new MutationObserver(()=>_howtoAppend()).observe(document.getElementById('mo
 // ════════════════════════════════════════════════════════════════
 // Which ComfyUI release each hub feature needs (docs.comfy.org changelog)
 const COMFY_NEEDS=[
- {v:'0.50.0',what:'Kandinsky Upscale'},
+ {v:'0.50.0',what:'Kandinsky Upscale, song covers, and long songs performed by YuE2'},
  {v:'0.49.0',what:'Materials (Comfy Tatami) and ACE Music Flash'},
  {v:'0.48.0',what:'Ideogram 4.6 and the BiRefNet v2 cut-outs'},
  {v:'0.46.0',what:'SenseNova U1.6'},

@@ -5,7 +5,7 @@
 ComfyUI's newest free templates, as tools.
 
 - **Materials** (new, 3D): Comfy Tatami turns a photo or a few words into base color, normal, height, roughness and ambient occlusion maps, named and ready for Blender, Unity or Unreal. Words use Z-Image Turbo for the first picture, so the template's second 45 GB model isn't needed. **View the material in 3D** shows the maps on a lit sphere, cube or floor. Needs ComfyUI 0.49.
-- **Music**: **Long song (ACE Music Flash)** makes songs up to 10 minutes, and **Cover a song** keeps the tune of a track you upload and re-records everything else. Needs ComfyUI 0.49.
+- **Music**: **Long song (ACE Music Flash)** makes songs up to 10 minutes, and **Cover a song** keeps the tune of a track you upload and re-records everything else. Long songs need ComfyUI 0.49; covers, and long songs performed by YuE2, need 0.50.
 - **MiniMax H3**: **Swap a character** puts the person from a picture into a clip and keeps the movement, camera and, by default, the sound.
 - **Kandinsky Upscale** (new, Upscale): enlarge or clean up a picture, with a Creativity slider. Needs ComfyUI 0.50.
 - **Video Upscale**: **Restore (RelayVSR)** at 2× or 4×. Every method can now do just part of a clip.
