@@ -12,6 +12,7 @@ ComfyUI's newest free templates, as tools.
 - **Ideogram 4.6** (new, Image): lettering, posters and edits, with its own prompt writer. The files need a Hugging Face sign-in and Ideogram's licence. Needs ComfyUI 0.48.
 - **Background Remover**: four BiRefNet v2 cut-outs (fine detail, 2K, hard to see, quick) and an Edge control. The v2 models need ComfyUI 0.48.
 - **Template Import** marks templates the hub already has a tool for and opens that tool in the right mode.
+- **A quieter look**: brighter small text, header buttons without boxes, a calmer On air panel and tool form, finer TV scanlines, and the channel's own color under the pointer in lists. The moving background is unchanged, with a light shade behind the words.
 
 Fixes
 
