@@ -2462,7 +2462,7 @@ const MAT_MAPS=[
   {id:'roughness',label:'Roughness',cond:'marigold_v2_albedo_conditioning',vae:'marigold_v2_albedo_vae',gray:true},
   {id:'ao',label:'Occlusion',cond:'marigold_v2_depth_conditioning',vae:'marigold_v2_depth_log_stage2_vae',gray:true},
 ];
-// the model writes DirectX normals; OpenGL wants the green channel the other way up
+// the model writes OpenGL normals; DirectX wants the green channel the other way up
 const MAT_FLIP_GREEN=`#version 300 es
 precision highp float;
 uniform sampler2D u_image0;
@@ -2520,7 +2520,7 @@ function _matBuild(wf,v,img,seed){
     wf[k+'run']={class_type:'SamplerCustomAdvanced',inputs:{noise:['22',0],guider:[k+'guide',0],sampler:['23',0],sigmas:['24',0],latent_image:L}};
     wf[k+'px']={class_type:'VAEDecode',inputs:{samples:[k+'run',0],vae:V}};let out=[k+'px',0];
     if(m.post){wf[k+'post']={class_type:'MarigoldV2PostProcess',inputs:{image:out,prediction:m.post}};out=[k+'post',0]}
-    const flip=m.id==='normal'&&/OpenGL/.test(v.nfmt||'OpenGL');
+    const flip=m.id==='normal'&&/DirectX/.test(v.nfmt||'');
     if(flip){wf[k+'flip']={class_type:'GLSLShader',inputs:{fragment_shader:MAT_FLIP_GREEN,size_mode:'from_input','images.image0':out}};out=[k+'flip',0]}
     wf[k+'save']={class_type:'SaveImageAdvanced',inputs:{images:out,filename_prefix:pre+'_'+m.id,format:'png','format.bit_depth':m.bits||'8-bit','format.input_color_space':'sRGB','format.channels':m.gray?'grayscale (1 channel)':'RGB (3 channels)'}};
   }
@@ -2858,7 +2858,7 @@ case 'img-krea2':{
     let L=len;while(clip.dur&&L>22&&L/24>clip.dur+0.03)L-=17; // never longer than the clip
     const sz=(_on(v.swapmatch,true)&&clip.w&&clip.h)?tplH3WH([clip.w,clip.h],v.mp):wh;
     let p=(v.prompt||'').trim();
-    if(!/<Video 1>/i.test(p)||!/<Picture 1>/i.test(p))p='Replace the person in <Video 1> with the character in <Picture 1>. Match the face, hair and clothes of the character in <Picture 1>. Keep the movement, camera, setting, light and timing of <Video 1>.'+(p?' '+p:'');
+    if(!/<Video 1>/i.test(p)||!/<Picture 1>/i.test(p))p='Replace the person in <Video 1> with the character in <Picture 1>. Match the face, hair and clothes of the character in <Picture 1>. Keep the movement, camera, setting, light and timing of <Video 1>. Take only the character from <Picture 1> and ignore its background: the background stays exactly as in <Video 1>.'+(p?' '+p:'');
     Object.assign(wf,tplBuildX(TPLget('h3MF'),{
       switches:{'141':fast,'142':fast},
       bind:{'138.value':p,'136.width':sz[0],'136.height':sz[1],'136.length':L,'129.noise_seed':seed,'143.value':steps,'164.image':img},
@@ -3187,7 +3187,8 @@ case 'img-krea2':{
     wf['9']={class_type:'ConditioningZeroOut',inputs:{conditioning:pos}};
     wf['10']={class_type:'KSampler',inputs:{model,positive:pos,negative:['9',0],latent_image:['8',0],seed,steps:yue?32:15,cfg:1,sampler_name:yue?'dpm_2':'ab3',scheduler:yue?'sgm_uniform':'simple',denoise:1}};
     wf['11']={class_type:'VAEDecodeAudio',inputs:{samples:['10',0],vae}};
-    wf['12']={class_type:'SaveAudioMP3',inputs:{audio:['11',0],filename_prefix:cover?'audio/i2_cover':'audio/i2_ACEFlash',quality:'V0'}};
+    wf['13']={class_type:'AudioAdjustVolume',inputs:{audio:['11',0],volume:-2}}; // loud peaks would clip in the MP3
+    wf['12']={class_type:'SaveAudioMP3',inputs:{audio:['13',0],filename_prefix:cover?'audio/i2_cover':'audio/i2_ACEFlash',quality:'V0'}};
   }
   else{
     Object.assign(wf,tplBuildX(TPLget('yue2'),{
@@ -4388,7 +4389,7 @@ const MODULE_HELP={
  'vid-rtx':{how:['Upload the video.','Pick an Upscale size and, if you want it, HDR.','More settings: source type, a clean-up pass, quality, frame generation and HDR brightness.','Generate — the sound is kept.'],
   tips:['Install ComfyUI Nvidia VFX Nodes from ComfyUI Manager; it needs a CUDA 13 build of PyTorch.','It runs in NVIDIA’s order: clean up → upscale → frame generation → HDR.','Frame generation needs an RTX 40-series or newer card; on a 30-series use Frame Interpolation (Settings › Module Library). Output tops out at 120 fps.','HDR comes out as BT.2020 HLG or PQ. It looks flat in players without HDR — grade it on an HDR timeline in Resolve.','Set peak brightness to your target display: about 1000 nits for most HDR TVs and monitors.']},
  'vid-h3':{how:['Pick a Mode: Text → Video, Animate a still, From references, Keyframes, Follow motion or Swap a character.','Upload what the mode asks for.','Write the scene — shots, action, camera and what we hear.','Set Duration and Aspect Ratio in More settings, then Generate.'],
-  tips:['H3 makes sound with the picture. Describe it: “overall_soundscape: rain on a tin roof”, “non_diegetic_music: none”.','Write multi-shot scenes as [Shot 1] … [Shot 2] At 02.500, the camera cuts to … — or build it in Prompt Lab › H3 script.','Fast uses the 8-step FastH3 model: draft with Fast, finish with Quality.','From references: call your pictures <Picture 1>, <Picture 2> in the prompt.','Keyframes pin images at set seconds; Follow motion copies a person’s pose from a video.','Swap a character: the picture is the new character, the clip is the shot. The prompt can stay empty; add words for anything special about the clothes. One person in frame works best.','Duration snaps to H3’s native lengths; the short edge is capped at 768px.']},
+  tips:['H3 makes sound with the picture. Describe it: “overall_soundscape: rain on a tin roof”, “non_diegetic_music: none”.','Write multi-shot scenes as [Shot 1] … [Shot 2] At 02.500, the camera cuts to … — or build it in Prompt Lab › H3 script.','Fast uses the 8-step FastH3 model: draft with Fast, finish with Quality.','From references: call your pictures <Picture 1>, <Picture 2> in the prompt.','Keyframes pin images at set seconds; Follow motion copies a person’s pose from a video.','Swap a character: the picture is the new character, the clip is the shot. The prompt can stay empty; add words for anything special about the clothes. One person in frame works best. H3 only makes certain lengths, so the result can end up to 0.7 seconds before your clip does.','Duration snaps to H3’s native lengths; the short edge is capped at 768px.']},
  'vid-upscale':{how:['Upload the video.','Choose Fast (RealESRGAN), AI detail (SeedVR2) or Restore (RelayVSR).','Generate — the audio is kept.'],
   tips:['Fast is fine for most delivery; SeedVR2 rebuilds texture but takes much longer.','Restore is the one for old, noisy or badly compressed footage. It carries detail from frame to frame, so it flickers less.','Try 3 to 5 seconds first: set Start and Length in More settings.','Try the anime RealESRGAN model on animation.','For a 1080p target from 720p, Final Scale 1.5 is enough.']},
  'vid-interp':{how:['Upload the video.','Pick ×2 or ×4 and an output FPS in More settings.','Generate.'],
