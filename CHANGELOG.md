@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.29.2
+
+Checked with ComfyUI 0.50.
+
+- **MiniMax H3**: **Skip steps** in More settings makes Quality renders about a fifth faster. The same seed gives a slightly different take. Experimental, off by default, needs ComfyUI 0.50.
+- The hub uses ComfyUI's newer `/api` addresses. ComfyUI 0.50 warns that the old ones will be removed.
+- **Cover a song** and **Kandinsky Upscale** have now been run on an 8 GB card and work.
+
 ## 1.29.1
 
 Fixes from running the new tools on an 8 GB graphics card.
