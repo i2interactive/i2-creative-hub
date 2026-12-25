@@ -1,11 +1,21 @@
 # Changelog
 
+## 1.29.1
+
+Fixes from running the new tools on an 8 GB graphics card.
+
+- **Materials** saved the normal map the wrong way round: Blender, Unity and Maya got the Unreal version, and Unreal got theirs. Make normal maps from 1.29.0 again, or flip their green channel.
+- **MiniMax H3 › Swap a character** sometimes used the background of the character picture. It now keeps the clip's own background.
+- **Long song (ACE Music Flash)** is saved 3 dB lower, so loud parts don't distort.
+- **Cover a song**, long songs performed by YuE2, and **Kandinsky Upscale** say so when your ComfyUI is too old for them. They need 0.50.
+- **Background Remover** explains when to use **Large picture (2K)**: only on pictures around 2,000 pixels or more.
+
 ## 1.29.0
 
 ComfyUI's newest free templates, as tools.
 
 - **Materials** (new, 3D): Comfy Tatami turns a photo or a few words into base color, normal, height, roughness and ambient occlusion maps, named and ready for Blender, Unity or Unreal. Words use Z-Image Turbo for the first picture, so the template's second 45 GB model isn't needed. **View the material in 3D** shows the maps on a lit sphere, cube or floor. Needs ComfyUI 0.49.
-- **Music**: **Long song (ACE Music Flash)** makes songs up to 10 minutes, and **Cover a song** keeps the tune of a track you upload and re-records everything else. Needs ComfyUI 0.49.
+- **Music**: **Long song (ACE Music Flash)** makes songs up to 10 minutes, and **Cover a song** keeps the tune of a track you upload and re-records everything else. Long songs need ComfyUI 0.49; covers, and long songs performed by YuE2, need 0.50.
 - **MiniMax H3**: **Swap a character** puts the person from a picture into a clip and keeps the movement, camera and, by default, the sound.
 - **Kandinsky Upscale** (new, Upscale): enlarge or clean up a picture, with a Creativity slider. Needs ComfyUI 0.50.
 - **Video Upscale**: **Restore (RelayVSR)** at 2× or 4×. Every method can now do just part of a clip.
