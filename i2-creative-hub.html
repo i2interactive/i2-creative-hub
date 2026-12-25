@@ -1043,7 +1043,7 @@ const BRAND={
   name:'i2 interactive Creative Hub',         // browser tab + about
   title:'interactive creative hub',           // boot-screen subtitle
   credit:'Made by Ian × Claude',              // footer / about line
-  version:'1.29.0',                            // shown in the connection panel + logo tooltip
+  version:'1.29.1',                            // shown in the connection panel + logo tooltip
   accent:'',                                  // '' = default teal; or a hex like '#4DD8C0'
   server:''                                   // '' = use the built-in default; or 'http://gpu-host:8188'
 };
@@ -3187,7 +3187,7 @@ case 'img-krea2':{
     wf['9']={class_type:'ConditioningZeroOut',inputs:{conditioning:pos}};
     wf['10']={class_type:'KSampler',inputs:{model,positive:pos,negative:['9',0],latent_image:['8',0],seed,steps:yue?32:15,cfg:1,sampler_name:yue?'dpm_2':'ab3',scheduler:yue?'sgm_uniform':'simple',denoise:1}};
     wf['11']={class_type:'VAEDecodeAudio',inputs:{samples:['10',0],vae}};
-    wf['13']={class_type:'AudioAdjustVolume',inputs:{audio:['11',0],volume:-2}}; // loud peaks would clip in the MP3
+    wf['13']={class_type:'AudioAdjustVolume',inputs:{audio:['11',0],volume:-3}}; // loud peaks would clip in the MP3
     wf['12']={class_type:'SaveAudioMP3',inputs:{audio:['13',0],filename_prefix:cover?'audio/i2_cover':'audio/i2_ACEFlash',quality:'V0'}};
   }
   else{

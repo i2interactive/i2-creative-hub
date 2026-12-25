@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.29.1
+
+Fixes from running the new tools on an 8 GB graphics card.
+
+- **Materials** saved the normal map the wrong way round: Blender, Unity and Maya got the Unreal version, and Unreal got theirs. Make normal maps from 1.29.0 again, or flip their green channel.
+- **MiniMax H3 › Swap a character** sometimes used the background of the character picture. It now keeps the clip's own background.
+- **Long song (ACE Music Flash)** is saved 3 dB lower, so loud parts don't distort.
+- **Cover a song**, long songs performed by YuE2, and **Kandinsky Upscale** say so when your ComfyUI is too old for them. They need 0.50.
+- **Background Remover** explains when to use **Large picture (2K)**: only on pictures around 2,000 pixels or more.
+
 ## 1.29.0
 
 ComfyUI's newest free templates, as tools.
