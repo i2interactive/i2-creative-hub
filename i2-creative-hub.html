@@ -1043,7 +1043,7 @@ const BRAND={
   name:'i2 interactive Creative Hub',         // browser tab + about
   title:'interactive creative hub',           // boot-screen subtitle
   credit:'Made by Ian × Claude',              // footer / about line
-  version:'1.29.1',                            // shown in the connection panel + logo tooltip
+  version:'1.29.2',                            // shown in the connection panel + logo tooltip
   accent:'',                                  // '' = default teal; or a hex like '#4DD8C0'
   server:''                                   // '' = use the built-in default; or 'http://gpu-host:8188'
 };
@@ -1066,7 +1066,7 @@ const MODULES=[
   {id:'night-shift',name:'Night Shift',category:'agent',catLabel:'Agent',icon:'\u263e',desc:'Leave a brief. Your local model makes takes, looks at them, scores them and steers the next round \u2014 wake up to ranked dailies',color:'var(--cat-agent)',outputType:'image',nightShift:true,simple:[],advanced:[]},
   {id:'img-livecanvas',name:'Live Canvas',category:'image',catLabel:'Image Generation',icon:'\u270d',desc:'Paint, drop in a photo, or point your camera or screen at it \u2014 the picture re-renders as you go, steered by your prompt',color:'var(--cat-image)',outputType:'image',liveCanvas:true,simple:[],advanced:[]},
   
-  {id:'vid-h3',name:'MiniMax H3',category:'video',catLabel:'Video Generation',icon:'\u25b6',desc:'Video with sound built in \u2014 from text, a still, references, keyframes or a motion video, or swap who is in a clip',color:'var(--cat-video)',outputType:'video',simple:[{id:'mode',type:'select',label:'Mode',options:['Text \u2192 Video','Animate a still','From references','Keyframes','Follow motion','Swap a character'],default:'Text \u2192 Video',noLive:true,rerender:true},{id:'speed',type:'select',label:'Speed',options:['Quality','Fast'],default:'Quality',noLive:true,rerender:true},{id:'image',type:'upload',label:'Image',accept:'image/*',showIf:{field:'mode',in:['Animate a still','From references','Keyframes','Follow motion','Swap a character']}},{id:'swapclip',type:'upload',slot:true,label:'Clip to change \u2014 <Video 1> (the image above is the new character, <Picture 1>)',accept:'video/*',showIf:{field:'mode',equals:'Swap a character'}},{id:'motion',type:'upload',slot:true,label:'Motion Video (a person moving \u2014 their pose drives the shot)',accept:'video/*',showIf:{field:'mode',equals:'Follow motion'}},{id:'prompt',type:'textarea',label:'Prompt',placeholder:'Describe the scene, the shots and what we hear \u2014 e.g. SHOT 1: \u2026 Audio: wind, footsteps, low score\u2026'}],advanced:[{id:'_q',type:'presetbar',label:'Quality'},{id:'sec_img',type:'section',label:'What the image does: Animate = first frame \u00b7 References = <Picture 1> \u00b7 Keyframes = identity reference \u00b7 Follow motion = optional character \u00b7 Swap = the new character'},{id:'swapstr',type:'slider',label:'Swap strength',min:0.5,max:1.2,step:0.05,default:1,showIf:{field:'mode',equals:'Swap a character'}},{id:'swapmatch',type:'toggle',label:'Match the clip\u2019s shape (off = use Aspect Ratio)',default:true,showIf:{field:'mode',equals:'Swap a character'}},{id:'swapsound',type:'toggle',label:'Keep the clip\u2019s own sound (off = H3 makes new sound)',default:true,showIf:{field:'mode',equals:'Swap a character'}},{id:'swaplow',type:'toggle',label:'Work in short windows \u2014 less VRAM on clips over 5 seconds, slower',default:false,showIf:{field:'mode',equals:'Swap a character'}},{id:'last',type:'upload',slot:true,label:'Last Frame (optional)',accept:'image/*',showIf:{field:'mode',equals:'Animate a still'}},{id:'ref2',type:'upload',slot:true,label:'Reference 2 \u2014 <Picture 2> (optional)',accept:'image/*',showIf:{field:'mode',equals:'From references'}},{id:'ref3',type:'upload',slot:true,label:'Reference 3 \u2014 <Picture 3> (optional)',accept:'image/*',showIf:{field:'mode',equals:'From references'}},{id:'ref4',type:'upload',slot:true,label:'Reference 4 \u2014 <Picture 4> (optional)',accept:'image/*',showIf:{field:'mode',equals:'From references'}},{id:'kf1',type:'upload',slot:true,label:'Keyframe A',accept:'image/*',showIf:{field:'mode',equals:'Keyframes'}},{id:'kf1t',type:'slider',label:'Keyframe A at (sec)',min:0,max:15,step:0.25,default:1.5,showIf:{field:'mode',equals:'Keyframes'}},{id:'kf2',type:'upload',slot:true,label:'Keyframe B (optional)',accept:'image/*',showIf:{field:'mode',equals:'Keyframes'}},{id:'kf2t',type:'slider',label:'Keyframe B at (sec)',min:0,max:15,step:0.25,default:3,showIf:{field:'mode',equals:'Keyframes'}},{id:'kf3',type:'upload',slot:true,label:'Keyframe C (optional)',accept:'image/*',showIf:{field:'mode',equals:'Keyframes'}},{id:'kf3t',type:'slider',label:'Keyframe C at (sec)',min:0,max:15,step:0.25,default:5,showIf:{field:'mode',equals:'Keyframes'}},{id:'cnstr',type:'slider',label:'Motion Strength',min:0,max:1.5,step:0.05,default:1,showIf:{field:'mode',equals:'Follow motion'}},{id:'duration',type:'slider',label:'Duration (seconds \u2014 snaps to the model\u2019s native lengths)',min:5,max:15,step:0.5,default:5},{id:'aspect',type:'select',label:'Aspect Ratio',options:['16x9','9x16','1x1','4x3','3x4','3x2','2x3','21x9'],default:'16x9',noLive:true},{id:'mp',type:'slider',label:'Megapixels (capped at H3\u2019s 768px short edge)',min:0.25,max:1,step:0.05,default:0.4},{id:'steps',type:'slider',label:'Steps (Fast mode locks its own)',min:12,max:30,default:20,showIf:{field:'speed',equals:'Quality'}},{id:'seed',type:'number',label:'Seed',default:0}],requiresImage:false,requiresImageWhen:{field:'mode',in:['Animate a still','From references','Keyframes']}},
+  {id:'vid-h3',name:'MiniMax H3',category:'video',catLabel:'Video Generation',icon:'\u25b6',desc:'Video with sound built in \u2014 from text, a still, references, keyframes or a motion video, or swap who is in a clip',color:'var(--cat-video)',outputType:'video',simple:[{id:'mode',type:'select',label:'Mode',options:['Text \u2192 Video','Animate a still','From references','Keyframes','Follow motion','Swap a character'],default:'Text \u2192 Video',noLive:true,rerender:true},{id:'speed',type:'select',label:'Speed',options:['Quality','Fast'],default:'Quality',noLive:true,rerender:true},{id:'image',type:'upload',label:'Image',accept:'image/*',showIf:{field:'mode',in:['Animate a still','From references','Keyframes','Follow motion','Swap a character']}},{id:'swapclip',type:'upload',slot:true,label:'Clip to change \u2014 <Video 1> (the image above is the new character, <Picture 1>)',accept:'video/*',showIf:{field:'mode',equals:'Swap a character'}},{id:'motion',type:'upload',slot:true,label:'Motion Video (a person moving \u2014 their pose drives the shot)',accept:'video/*',showIf:{field:'mode',equals:'Follow motion'}},{id:'prompt',type:'textarea',label:'Prompt',placeholder:'Describe the scene, the shots and what we hear \u2014 e.g. SHOT 1: \u2026 Audio: wind, footsteps, low score\u2026'}],advanced:[{id:'_q',type:'presetbar',label:'Quality'},{id:'sec_img',type:'section',label:'What the image does: Animate = first frame \u00b7 References = <Picture 1> \u00b7 Keyframes = identity reference \u00b7 Follow motion = optional character \u00b7 Swap = the new character'},{id:'swapstr',type:'slider',label:'Swap strength',min:0.5,max:1.2,step:0.05,default:1,showIf:{field:'mode',equals:'Swap a character'}},{id:'swapmatch',type:'toggle',label:'Match the clip\u2019s shape (off = use Aspect Ratio)',default:true,showIf:{field:'mode',equals:'Swap a character'}},{id:'swapsound',type:'toggle',label:'Keep the clip\u2019s own sound (off = H3 makes new sound)',default:true,showIf:{field:'mode',equals:'Swap a character'}},{id:'swaplow',type:'toggle',label:'Work in short windows \u2014 less VRAM on clips over 5 seconds, slower',default:false,showIf:{field:'mode',equals:'Swap a character'}},{id:'stillmatch',type:'toggle',label:'Match the picture\u2019s shape (off = crop it to Aspect Ratio)',default:true,showIf:[{field:'mode',equals:'Animate a still'},{field:'speed',equals:'Quality'}]},{id:'last',type:'upload',slot:true,label:'Last Frame (optional)',accept:'image/*',showIf:{field:'mode',equals:'Animate a still'}},{id:'ref2',type:'upload',slot:true,label:'Reference 2 \u2014 <Picture 2> (optional)',accept:'image/*',showIf:{field:'mode',equals:'From references'}},{id:'ref3',type:'upload',slot:true,label:'Reference 3 \u2014 <Picture 3> (optional)',accept:'image/*',showIf:{field:'mode',equals:'From references'}},{id:'ref4',type:'upload',slot:true,label:'Reference 4 \u2014 <Picture 4> (optional)',accept:'image/*',showIf:{field:'mode',equals:'From references'}},{id:'kf1',type:'upload',slot:true,label:'Keyframe A',accept:'image/*',showIf:{field:'mode',equals:'Keyframes'}},{id:'kf1t',type:'slider',label:'Keyframe A at (sec)',min:0,max:15,step:0.25,default:1.5,showIf:{field:'mode',equals:'Keyframes'}},{id:'kf2',type:'upload',slot:true,label:'Keyframe B (optional)',accept:'image/*',showIf:{field:'mode',equals:'Keyframes'}},{id:'kf2t',type:'slider',label:'Keyframe B at (sec)',min:0,max:15,step:0.25,default:3,showIf:{field:'mode',equals:'Keyframes'}},{id:'kf3',type:'upload',slot:true,label:'Keyframe C (optional)',accept:'image/*',showIf:{field:'mode',equals:'Keyframes'}},{id:'kf3t',type:'slider',label:'Keyframe C at (sec)',min:0,max:15,step:0.25,default:5,showIf:{field:'mode',equals:'Keyframes'}},{id:'cnstr',type:'slider',label:'Motion Strength',min:0,max:1.5,step:0.05,default:1,showIf:{field:'mode',equals:'Follow motion'}},{id:'duration',type:'slider',label:'Duration (seconds \u2014 snaps to the model\u2019s native lengths)',min:5,max:15,step:0.5,default:5},{id:'aspect',type:'select',label:'Aspect Ratio',options:['16x9','9x16','1x1','4x3','3x4','3x2','2x3','21x9'],default:'16x9',noLive:true},{id:'mp',type:'slider',label:'Megapixels (capped at H3\u2019s 768px short edge)',min:0.25,max:1,step:0.05,default:0.4},{id:'steps',type:'slider',label:'Steps (Fast mode locks its own)',min:12,max:30,default:20,showIf:{field:'speed',equals:'Quality'}},{id:'skipsteps',type:'toggle',label:'Skip steps \u2014 about a fifth faster, gives a slightly different take (experimental, ComfyUI 0.50)',default:false,showIf:{field:'speed',equals:'Quality'}},{id:'seed',type:'number',label:'Seed',default:0}],requiresImage:false,requiresImageWhen:{field:'mode',in:['Animate a still','From references','Keyframes']}},
   {id:'img-qwen21',name:'Qwen Image 2.1',category:'image',catLabel:'Image Generation',icon:'\u2756',desc:'One model to make or edit pictures \u2014 native 2K, real typography, transparent backgrounds',color:'var(--cat-image)',outputType:'image',simple:[{id:'mode',type:'select',label:'Mode',options:['Create','Edit'],default:'Create',noLive:true,rerender:true},{id:'image',type:'upload',label:'Image to edit \u2014 <image1>',accept:'image/*',showIf:{field:'mode',equals:'Edit'}},{id:'prompt',type:'textarea',label:'Prompt',placeholder:'Describe the image \u2014 or for edits, what to change. Address extra pictures as <image2>, <image3>\u2026'}],advanced:[{id:'_q',type:'presetbar',label:'Quality'},{id:'loras',type:'lorastack',label:'LoRA Stack'},{id:'ref2',type:'upload',slot:true,label:'Extra picture \u2014 <image2> (optional)',accept:'image/*',showIf:{field:'mode',equals:'Edit'}},{id:'ref3',type:'upload',slot:true,label:'Extra picture \u2014 <image3> (optional)',accept:'image/*',showIf:{field:'mode',equals:'Edit'}},{id:'ref4',type:'upload',slot:true,label:'Extra picture \u2014 <image4> (optional)',accept:'image/*',showIf:{field:'mode',equals:'Edit'}},{id:'esize',type:'select',label:'Output Size',options:['1 MP','2 MP','2K (4 MP)','Match source'],default:'1 MP',noLive:true,showIf:{field:'mode',equals:'Edit'}},{id:'aspect',type:'select',label:'Aspect Ratio',options:['1x1','16x9','9x16','4x3','3x4','3x2','2x3','21x9'],default:'1x1',noLive:true,showIf:{field:'mode',equals:'Create'}},{id:'mp',type:'slider',label:'Megapixels (4 = native 2K)',min:0.5,max:4,step:0.25,default:1,showIf:{field:'mode',equals:'Create'}},{id:'negative',type:'textarea',label:'Negative Prompt (only applies above CFG 1)',placeholder:'What to keep out\u2026'},{id:'steps',type:'slider',label:'Steps (simple edits hold at 4\u20138)',min:4,max:50,default:25},{id:'cfg',type:'slider',label:'CFG (1 = as published; 2 = tighter on small text)',min:1,max:4,step:0.1,default:1},{id:'seed',type:'number',label:'Seed',default:0}],requiresImage:false,requiresImageWhen:{field:'mode',equals:'Edit'}},
   {id:'img-ideogram',name:'Ideogram 4.6',category:'image',catLabel:'Image Generation',icon:'\u2741',notesOut:true,notesNodes:['20'],notesTitle:'The caption it drew from',desc:'Posters, logos and lettering that spell correctly \u2014 make a picture or edit one, with its own prompt writer',color:'var(--cat-image)',outputType:'image',simple:[{id:'mode',type:'select',label:'Mode',options:['Create','Edit'],default:'Create',noLive:true,rerender:true},{id:'image',type:'upload',label:'Image to edit',accept:'image/*',showIf:{field:'mode',equals:'Edit'}},{id:'prompt',type:'textarea',label:'Prompt',placeholder:'Describe the picture and put any words it should show in quotes \u2014 or for edits, say what to change\u2026'}],advanced:[{id:'_q',type:'presetbar',label:'Quality'},{id:'magic',type:'toggle',label:'Magic prompt \u2014 rewrites your words into the long caption the model expects',default:true},{id:'ref2',type:'upload',slot:true,label:'Second picture (optional)',accept:'image/*',showIf:{field:'mode',equals:'Edit'}},{id:'ref3',type:'upload',slot:true,label:'Third picture (optional)',accept:'image/*',showIf:{field:'mode',equals:'Edit'}},{id:'snap',type:'toggle',label:'Snapback \u2014 put untouched areas back exactly as they were',default:true,showIf:{field:'mode',equals:'Edit'}},{id:'esize',type:'slider',label:'Working size (megapixels)',min:0.5,max:4,step:0.25,default:1,showIf:{field:'mode',equals:'Edit'}},{id:'aspect',type:'select',label:'Aspect Ratio',options:['1x1','16x9','9x16','4x3','3x4','3x2','2x3','21x9'],default:'2x3',noLive:true,showIf:{field:'mode',equals:'Create'}},{id:'mp',type:'slider',label:'Megapixels',min:0.5,max:4,step:0.25,default:1,showIf:{field:'mode',equals:'Create'}},{id:'steps',type:'slider',label:'Steps',min:6,max:30,default:12},{id:'seed',type:'number',label:'Seed',default:0}],requiresImage:false,requiresImageWhen:{field:'mode',equals:'Edit'}},
   {id:'img-sensenova',name:'SenseNova U1.6',category:'image',catLabel:'Image Generation',icon:'\u25c8',textOut:true,desc:'One model that draws, reasons, writes and edits \u2014 posters with real text, illustrated answers, questions about a picture',color:'var(--cat-image)',outputType:'image',simple:[{id:'mode',type:'select',label:'Mode',options:['Create','Think','Illustrated','Ask','Edit'],default:'Create',noLive:true,rerender:true},{id:'image',type:'upload',label:'Picture \u2014 image 1 (needed for Edit, optional for Ask)',accept:'image/*',showIf:{field:'mode',in:['Edit','Ask']}},{id:'prompt',type:'textarea',label:'Prompt',placeholder:'Describe the picture, ask for an illustrated guide, ask a question, or say what to change. Put words that should appear in the picture in quotes \u2014 a poster that says \u201cDEAD AIR\u201d\u2026'}],advanced:[{id:'_q',type:'presetbar',label:'Quality'},{id:'ref2',type:'upload',slot:true,label:'Extra picture \u2014 image 2 (optional)',accept:'image/*',showIf:{field:'mode',in:['Edit','Ask']}},{id:'ref3',type:'upload',slot:true,label:'Extra picture \u2014 image 3 (optional)',accept:'image/*',showIf:{field:'mode',in:['Edit','Ask']}},{id:'thinking',type:'toggle',label:'Think first \u2014 reasons before answering and shows its reasoning (slow: about 6 words a second on 8 GB)',default:false,showIf:{field:'mode',in:['Illustrated','Ask']}},{id:'pictures',type:'slider',label:'Most pictures',min:1,max:8,step:1,default:4,showIf:{field:'mode',equals:'Illustrated'}},{id:'tokens',type:'slider',label:'Most words per step (tokens)',min:256,max:4096,step:128,default:1024,showIf:{field:'mode',in:['Think','Illustrated','Ask']}},{id:'speed',type:'select',label:'Speed',options:['Turbo','Quality'],default:'Turbo',noLive:true,rerender:true,showIf:{field:'mode',not:'Ask'}},{id:'selfcheck',type:'toggle',label:'Self-correction \u2014 reviews the picture and redraws to fix text (each pass is another render)',default:false,noLive:true,rerender:true,showIf:{field:'mode',in:['Create','Edit']}},{id:'passes',type:'slider',label:'Most self-correction passes',min:1,max:5,step:1,default:5,showIf:[{field:'selfcheck',truthy:true},{field:'mode',in:['Create','Edit']}]},{id:'aspect',type:'select',label:'Aspect Ratio',options:['4x3','3x4','1x1','16x9','9x16','3x2','2x3','21x9'],default:'4x3',noLive:true,showIf:{field:'mode',in:['Create','Think','Illustrated']}},{id:'mp',type:'slider',label:'Megapixels (4 = as published; in Edit, the source is scaled to this)',min:0.5,max:4,step:0.25,default:2,showIf:{field:'mode',not:'Ask'}},{id:'negative',type:'textarea',label:'Negative Prompt',placeholder:'What to keep out\u2026',showIf:[{field:'speed',equals:'Quality'},{field:'mode',not:'Ask'}]},{id:'steps_t',type:'slider',label:'Steps (the turbo LoRA is made for 8)',min:4,max:16,default:8,showIf:[{field:'speed',equals:'Turbo'},{field:'mode',not:'Ask'}]},{id:'steps_q',type:'slider',label:'Steps',min:20,max:80,default:50,showIf:[{field:'speed',equals:'Quality'},{field:'mode',not:'Ask'}]},{id:'cfg_q',type:'slider',label:'CFG',min:1,max:8,step:0.1,default:4,showIf:[{field:'speed',equals:'Quality'},{field:'mode',not:'Ask'}]},{id:'seed',type:'number',label:'Seed',default:0}],requiresImage:false,requiresImageWhen:{field:'mode',equals:'Edit'}},
@@ -1617,7 +1617,7 @@ function epBuildShot(s,e,i,draft,prevStaged,seed){
 async function epAwait(pid){
   for(;;){
     await new Promise(r=>setTimeout(r,3000));
-    let h;try{const r=await fetch(getServer()+'/history/'+pid);h=await r.json()}catch(_){continue}
+    let h;try{const r=await fetch(getServer()+'/api/history/'+pid);h=await r.json()}catch(_){continue}
     const e=h&&h[pid];if(!e)continue;
     if(e.status&&e.status.status_str==='error')throw new Error('ComfyUI reported an error on this shot');
     const outs=e.outputs||{};
@@ -1772,7 +1772,7 @@ async function connectToComfyUI(auto=false){
   clearTimeout(S.reconnectTimer);
   setStatus('connecting');
   try{
-    const r=await fetch(`${getServer()}/system_stats`,{signal:AbortSignal.timeout(5000)});
+    const r=await fetch(`${getServer()}/api/system_stats`,{signal:AbortSignal.timeout(5000)});
     if(!r.ok)throw 0;
     localStorage.setItem('i2hub_server',getServer());
     if(!await fetchObjectInfo())await fetchLoRAs(); // full introspection, fall back to LoRA-only
@@ -1794,7 +1794,7 @@ function scheduleReconnect(){
   const wait=Math.min(15000,2000*Math.pow(1.6,S.reconnectN++));
   S.reconnectTimer=setTimeout(()=>connectToComfyUI(true),wait);
 }
-async function fetchLoRAs(){try{const r=await fetch(`${getServer()}/object_info/LoraLoaderModelOnly`);if(r.ok){const d=await r.json();S.availableLoRAs=d?.LoraLoaderModelOnly?.input?.required?.lora_name?.[0]||[]}}catch(e){}}
+async function fetchLoRAs(){try{const r=await fetch(`${getServer()}/api/object_info/LoraLoaderModelOnly`);if(r.ok){const d=await r.json();S.availableLoRAs=d?.LoraLoaderModelOnly?.input?.required?.lora_name?.[0]||[]}}catch(e){}}
 function connectWS(){
   if(S.ws){S.ws.onclose=null;S.ws.close()}
   const s=getServer().replace(/^http/,'ws');
@@ -1879,7 +1879,7 @@ function finishPrompt(pid,errored=false){
     if(!errored)setTimeout(()=>{const g=document.getElementById('galleryGrid');if(g)g.scrollIntoView({behavior:'smooth',block:'center'})},300);
   }
 }
-async function uploadImage(file){const fd=new FormData();fd.append('image',file,file.name);const r=await fetch(`${getServer()}/upload/image`,{method:'POST',body:fd});if(!r.ok)throw new Error('Upload failed');return(await r.json()).name}
+async function uploadImage(file){const fd=new FormData();fd.append('image',file,file.name);const r=await fetch(`${getServer()}/api/upload/image`,{method:'POST',body:fd});if(!r.ok)throw new Error('Upload failed');return(await r.json()).name}
 // Live latent preview: ComfyUI streams JPEG/PNG frames as binary WS messages
 // (8-byte header = 4-byte event type + 4-byte image format, then the image bytes).
 function handlePreviewFrame(buf){
@@ -1931,8 +1931,8 @@ function showQueueError(list){
   </div>`;
   setTimeout(()=>m.classList.add('visible'),10);
 }
-async function fetchHistory(){try{const r=await fetch(`${getServer()}/history?max_items=24`);if(!r.ok)return;const h=await r.json();const _iv=fn=>/\.(mp4|webm|mov|mkv|m4v|gif)$/i.test(fn||'');for(const[,d]of Object.entries(h))for(const[,o0]of Object.entries(d.outputs||{})){const o={};for(const k in o0)o[k]=Array.isArray(o0[k])?o0[k].filter(it=>!(it&&it.type==='temp')):o0[k];const seen=new Set();if(o.images)o.images.forEach(i=>{seen.add(i.filename);addToGallery({type:_iv(i.filename)?'video':'image',filename:i.filename,subfolder:i.subfolder||'',fileType:i.type||'output'},true)});if(o.gifs||o.videos)(o.gifs||o.videos||[]).forEach(v=>{if(!seen.has(v.filename)){seen.add(v.filename);addToGallery({type:'video',filename:v.filename,subfolder:v.subfolder||'',fileType:v.type||'output'},true)}});Object.keys(o).forEach(k=>{const a=o[k];if(Array.isArray(a))a.forEach(it=>{if(it&&it.filename&&_iv(it.filename)&&!seen.has(it.filename)){seen.add(it.filename);addToGallery({type:'video',filename:it.filename,subfolder:it.subfolder||'',fileType:it.type||'output'},true)}})});if(o.text&&!S.textOutput)S.textOutput=Array.isArray(o.text)?o.text.join('\n'):String(o.text)}if(S.activeModule)renderModule(S.activeModule)}catch(e){}}
-function getMediaUrl(i){return`${getServer()}/view?filename=${encodeURIComponent(i.filename)}&subfolder=${encodeURIComponent(i.subfolder)}&type=${i.fileType}`}
+async function fetchHistory(){try{const r=await fetch(`${getServer()}/api/history?max_items=24`);if(!r.ok)return;const h=await r.json();const _iv=fn=>/\.(mp4|webm|mov|mkv|m4v|gif)$/i.test(fn||'');for(const[,d]of Object.entries(h))for(const[,o0]of Object.entries(d.outputs||{})){const o={};for(const k in o0)o[k]=Array.isArray(o0[k])?o0[k].filter(it=>!(it&&it.type==='temp')):o0[k];const seen=new Set();if(o.images)o.images.forEach(i=>{seen.add(i.filename);addToGallery({type:_iv(i.filename)?'video':'image',filename:i.filename,subfolder:i.subfolder||'',fileType:i.type||'output'},true)});if(o.gifs||o.videos)(o.gifs||o.videos||[]).forEach(v=>{if(!seen.has(v.filename)){seen.add(v.filename);addToGallery({type:'video',filename:v.filename,subfolder:v.subfolder||'',fileType:v.type||'output'},true)}});Object.keys(o).forEach(k=>{const a=o[k];if(Array.isArray(a))a.forEach(it=>{if(it&&it.filename&&_iv(it.filename)&&!seen.has(it.filename)){seen.add(it.filename);addToGallery({type:'video',filename:it.filename,subfolder:it.subfolder||'',fileType:it.type||'output'},true)}})});if(o.text&&!S.textOutput)S.textOutput=Array.isArray(o.text)?o.text.join('\n'):String(o.text)}if(S.activeModule)renderModule(S.activeModule)}catch(e){}}
+function getMediaUrl(i){return`${getServer()}/api/view?filename=${encodeURIComponent(i.filename)}&subfolder=${encodeURIComponent(i.subfolder)}&type=${i.fileType}`}
 
 // ── PROMPT SAFETY FILTER ──
 // Tiered content gate. Runs on any text prompt before a job is queued.
@@ -2222,7 +2222,7 @@ async function generateModule(moduleId){
 async function _videoMemOk(mod,v){try{
  const f=S.uploadedFiles[mod.id]?.comfyName;if(!f)return true;
  const el=document.createElement('video');el.preload='metadata';el.muted=true;
- el.src=`${getServer()}/view?filename=${encodeURIComponent(f)}&type=input`;
+ el.src=`${getServer()}/api/view?filename=${encodeURIComponent(f)}&type=input`;
  await new Promise(r=>{el.onloadedmetadata=r;el.onerror=r;setTimeout(r,4000)});
  const dur=el.duration,w=el.videoWidth,h=el.videoHeight;el.removeAttribute('src');
  if(!isFinite(dur)||!dur||!w||!h)return true;
@@ -2232,7 +2232,7 @@ async function _videoMemOk(mod,v){try{
  else if(mod.id==='vid-interp')k=+v.multiplier||2;
  else if(mod.id==='3d-mocap'){secs=Math.min(dur,+(v.clip??5));w>1280||h>1280?k=0.3:k=1}
  const frames=secs*30,need=frames*w*h*3*4*(1+k);
- const ss=await fetch(`${getServer()}/system_stats`).then(r=>r.json());const total=ss?.system?.ram_total||0;
+ const ss=await fetch(`${getServer()}/api/system_stats`).then(r=>r.json());const total=ss?.system?.ram_total||0;
  if(!total||need<total*0.6)return true;
  return confirm(`This clip is ${Math.round(dur)} s at ${w}×${h} (about ${Math.round(frames)} frames). ComfyUI keeps every frame in memory, so this needs roughly ${Math.round(need/1e9)} GB of RAM and your PC has ${Math.round(total/1e9)} GB. It may crawl or fail.\n\nTrim the clip or lower the scale first. Run it anyway?`);
 }catch(_){return true}}
@@ -2240,9 +2240,9 @@ function setBatch(n){S.batch=n;localStorage.setItem('i2hub_batch',String(n));doc
 async function removeQueueItem(idx){
   const item=S.queue[idx];if(!item)return;
   try{
-    if(idx===0){await fetch(`${getServer()}/interrupt`,{method:'POST'})} // running → interrupt; ws will confirm
+    if(idx===0){await fetch(`${getServer()}/api/interrupt`,{method:'POST'})} // running → interrupt; ws will confirm
     else{
-      if(item.promptId){await fetch(`${getServer()}/queue`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:[item.promptId]})});delete S.promptIds[item.promptId]}
+      if(item.promptId){await fetch(`${getServer()}/api/queue`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:[item.promptId]})});delete S.promptIds[item.promptId]}
       S.queue.splice(idx,1);
       updateBtn();if(S.activeModule)renderModule(S.activeModule);
       showToast('Removed from queue','success');
@@ -2251,8 +2251,8 @@ async function removeQueueItem(idx){
 }
 async function cancelGeneration(){ // cancel everything: clear server queue, interrupt current
   try{
-    await fetch(`${getServer()}/queue`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clear:true})}).catch(()=>{});
-    await fetch(`${getServer()}/interrupt`,{method:'POST'});
+    await fetch(`${getServer()}/api/queue`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clear:true})}).catch(()=>{});
+    await fetch(`${getServer()}/api/interrupt`,{method:'POST'});
     showToast('Generation cancelled','success');
     S.generating=false;S.queue=[];S.promptIds={};hideProgress();updateBtn();try{_qolTitle('');_qolDone=0}catch(_){}
     if(S.activeModule)renderModule(S.activeModule);
@@ -2662,7 +2662,7 @@ function buildI2Cutter(mod,v){
 function _i2RunFiles(meta,it){
   if(!meta||!it||!it.filename)return;
   if(meta.moduleId==='pipe-cutter'&&/_preview\.mp4$/i.test(it.filename)){
-    const stem=it.filename.replace(/_preview\.mp4$/i,''),q=f=>`${getServer()}/view?filename=${encodeURIComponent(f)}&subfolder=${encodeURIComponent(it.subfolder||'')}&type=output`;
+    const stem=it.filename.replace(/_preview\.mp4$/i,''),q=f=>`${getServer()}/api/view?filename=${encodeURIComponent(f)}&subfolder=${encodeURIComponent(it.subfolder||'')}&type=output`;
     S.runFiles=S.runFiles||{};S.runFiles[meta.moduleId]=[{label:'FCP 7 XML (Premiere, Resolve)',url:q(stem+'.xml'),name:stem+'.xml'},{label:'EDL',url:q(stem+'.edl'),name:stem+'.edl'},{label:'Cut list (JSON)',url:q(stem+'_cutlist.json'),name:stem+'_cutlist.json'},{label:'Preview mp4',url:q(it.filename),name:it.filename}];
     if(S.activeModule===meta.moduleId)renderModule(S.activeModule);
   }
@@ -2832,10 +2832,16 @@ case 'img-krea2':{
       else{b['105:104.width']=wh[0];b['105:104.height']=wh[1]}
       Object.assign(wf,tplBuildX(TPLget(anim?'fastI2V':'fastT2V'),{bind:b,prune:['143','105:107','105:111']}));
     }else{
-      const b={'105:104.prompt':v.prompt||'','105:104.width':wh[0],'105:104.height':wh[1],'105:104.length':len,
+      // the H3 node squashes a first frame of another shape, so take the picture's own
+      // shape when it is known and crop whatever is left over
+      const pic=S.uploadedFiles[mod.id]||{},ar=wh[0]/wh[1];
+      const own=anim&&_on(v.stillmatch,true)&&pic.w&&pic.h&&Math.abs(pic.w/pic.h/ar-1)>0.04;
+      const fr=own?tplH3WH([pic.w,pic.h],v.mp):wh;
+      const b={'105:104.prompt':v.prompt||'','105:104.width':fr[0],'105:104.height':fr[1],'105:104.length':len,
         '105:9.steps':steps,'105:15.noise_seed':seed};
       if(anim)b['114.image']=img;
       Object.assign(wf,tplBuildX(TPLget(anim?'h3I2V':'h3T2V'),{bind:b,prune:['115','105:107','105:111'],modern:true}));
+      if(anim&&wf['105:104']){wf['117']={class_type:'ImageScale',inputs:{image:wf['105:104'].inputs.first_frame,upscale_method:'lanczos',width:fr[0],height:fr[1],crop:'center'}};wf['105:104'].inputs.first_frame=['117',0]}
     }
     const last=slot('last');
     if(anim&&last&&wf['105:104']){wf['116']={class_type:'LoadImage',inputs:{image:last}};wf['105:104'].inputs.last_frame=['116',0]}
@@ -2900,6 +2906,12 @@ case 'img-krea2':{
         for(let i=kfs.length;i<3;i++){delete w[G[i][0]];delete w[G[i][1]]}
       }
     }));
+  }
+  if(!fast&&_bool(v.skipsteps)){ // ComfyUI's Forecast Cache: predicts some steps instead of computing them
+    const g=Object.values(wf).find(n=>/Guider$/.test(n.class_type)&&Array.isArray(n.inputs.model));
+    if(g){const from=g.inputs.model;
+      wf['forecast']={class_type:'ForecastCache',inputs:{model:from,reuse_threshold:0.2,start_percent:0.15,end_percent:0.9,max_skip:2}};
+      for(const n of Object.values(wf))if((n===g||n.class_type==='BasicScheduler')&&n.inputs.model)n.inputs.model=['forecast',0]}
   }
   break;}case 'img-qwen21':{
   // Qwen-Image 2.1: one model for generation and editing. The template's
@@ -3400,7 +3412,7 @@ const LIVE_FIELDS=[
 
 function _oiOpts(spec){if(!Array.isArray(spec))return null;if(Array.isArray(spec[0]))return spec[0];if(spec[0]==='COMBO'&&spec[1]&&Array.isArray(spec[1].options))return spec[1].options;return null;}
 // core nodes from recent ComfyUI releases: say "update", not "install a node"
-const CORE_NODE_SINCE={YuE2EncodeAceMusicFlashAudioCodes:['0.50','A cover, or a long song performed by YuE2,'],KandinskyImageSRScheduler:['0.50','Kandinsky Upscale'],ConditioningEmpty:['0.50','Kandinsky Upscale']};
+const CORE_NODE_SINCE={YuE2EncodeAceMusicFlashAudioCodes:['0.50','A cover, or a long song performed by YuE2,'],KandinskyImageSRScheduler:['0.50','Kandinsky Upscale'],ForecastCache:['0.50','Skip steps'],ConditioningEmpty:['0.50','Kandinsky Upscale']};
 function needCore(ct){if(S.objectInfo&&Object.keys(S.objectInfo).length>50&&!S.objectInfo[ct]){const c=CORE_NODE_SINCE[ct];throw new Error(`${c[1]} needs ComfyUI ${c[0]} or newer${S.comfyVer?` (yours is ${S.comfyVer})`:''}`)}}
 function validateWf(wf){
  const oi=S.objectInfo;if(!oi)return null;const issues=[];
@@ -3439,7 +3451,7 @@ function _showDiagModal(mod,issues){
 
 async function fetchObjectInfo(){
   try{
-    const r=await fetch(`${getServer()}/object_info?_=${Date.now()}`,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+    const r=await fetch(`${getServer()}/api/object_info?_=${Date.now()}`,{cache:'no-store',signal:AbortSignal.timeout(20000)});
     if(!r.ok)throw 0;
     S.objectInfo=await r.json();
     S._instCache=null;
@@ -3589,7 +3601,7 @@ function stopTelemetry(){if(S.telemetryTimer)clearInterval(S.telemetryTimer);if(
 async function freeMemory(){
   if(!S.connected){showToast('Not connected','error');return}
   try{
-    const r=await fetch(`${getServer()}/free`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unload_models:true,free_memory:true})});
+    const r=await fetch(`${getServer()}/api/free`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unload_models:true,free_memory:true})});
     showToast(r.ok?'Models unloaded · VRAM freed':'Free request sent',r.ok?'success':'');
     setTimeout(fetchSystemStats,700);
   }catch(e){showToast('Could not free VRAM','error')}
@@ -4315,11 +4327,11 @@ async function labImport(file){if(!file)return;try{const b=JSON.parse(await file
 // mirror to ComfyUI's user folder (/userdata) — survives a browser cache wipe, follows you to another browser
 const LAB_FILE='i2hub_promptlab.json';
 function labSyncPush(){S.labUpdated=Date.now();try{localStorage.setItem('i2hub_labupdated',String(S.labUpdated))}catch(_){}if(!S.connected)return;clearTimeout(S._labPush);S._labPush=setTimeout(async()=>{
- try{const r=await fetch(`${getServer()}/userdata/${encodeURIComponent(LAB_FILE)}?overwrite=true`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(_labBundle())});S.labSync=r.ok?'ok':'err'}catch(_){S.labSync='err'}
+ try{const r=await fetch(`${getServer()}/api/userdata/${encodeURIComponent(LAB_FILE)}?overwrite=true`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(_labBundle())});S.labSync=r.ok?'ok':'err'}catch(_){S.labSync='err'}
  if(S.activeModule==='prompt-lab'){const el=document.querySelector('.lab-sync .v');if(el){el.className='v '+(S.labSync==='ok'?'ok':'bad');el.textContent=S.labSync==='ok'?'● Saved to your ComfyUI too':'ComfyUI copy failed — saved in this browser'}}
 },800)}
 async function labSyncPull(){
- try{const r=await fetch(`${getServer()}/userdata/${encodeURIComponent(LAB_FILE)}`);
+ try{const r=await fetch(`${getServer()}/api/userdata/${encodeURIComponent(LAB_FILE)}`);
   if(r.status===404){labSyncPush();return}if(!r.ok){S.labSync='err';return}
   const b=await r.json();const local=Number(localStorage.getItem('i2hub_labupdated')||0);
   if(b&&b.updated&&b.updated>local){_labApply(b);S.labUpdated=b.updated;try{localStorage.setItem('i2hub_labupdated',String(b.updated));localStorage.setItem('i2hub_wildcards',JSON.stringify(S.wildcards));localStorage.setItem('i2hub_ghost',JSON.stringify(S.ghostMine||{}));localStorage.setItem('i2hub_h3script',JSON.stringify(S.h3s));localStorage.setItem('i2hub_songsheet',JSON.stringify(S.song))}catch(_){}S.labSync='ok';if(S.activeModule==='prompt-lab')renderPromptLabPage()}
@@ -4395,7 +4407,7 @@ const MODULE_HELP={
  'vid-interp':{how:['Upload the video.','Pick ×2 or ×4 and an output FPS in More settings.','Generate.'],
   tips:['Same speed: output FPS = source FPS × multiplier (24 × 2 = 48).','Slow motion: keep the output FPS at the source rate — ×2 then plays half speed.','Fast whip pans and hard cuts can smear; trim them out first.']},
  'audio-music':{how:['Pick an Engine: Song (YuE2) for real song structure, Long song (ACE Music Flash) for up to 10 minutes, Cover a song to redo a track you upload (ComfyUI 0.50+), Quick (ACE-Step) for drafts.','Describe the sound in Style / Tags.','Write lyrics under [Verse], [Chorus], [Bridge] tags, then Generate.'],
-  tips:['Build tags and a song shape in Prompt Lab › Song sheet, then send it here.','YuE2 can now run up to 15 minutes; Max length is a ceiling, the song can end sooner.','Leave “Plan the melody first” on — the planned ABC melody keeps verses and choruses distinct.','Cover a song keeps the tune and replaces the singer, the band and, if you like, the words. Paste the lyrics you want sung. Only cover songs you have the rights to.','For ACE Music Flash, write the style as a full description: mood, tempo, singer, instruments. Style and lyrics together can be up to 4,096 characters.','No lyrics = an instrumental. Add “instrumental, no vocals” to the tags too.']},
+  tips:['Build tags and a song shape in Prompt Lab › Song sheet, then send it here.','YuE2 can now run up to 15 minutes; Max length is a ceiling, the song can end sooner.','Leave “Plan the melody first” on — the planned ABC melody keeps verses and choruses distinct.','Cover a song keeps the tune and replaces the singer, the band and, if you like, the words. Paste the lyrics you want sung. “The melody and chords” stays closer to the original than “The melody”. Only cover songs you have the rights to.','For ACE Music Flash, write the style as a full description: mood, tempo, singer, instruments. Style and lyrics together can be up to 4,096 characters.','No lyrics = an instrumental. Add “instrumental, no vocals” to the tags too.']},
  'audio-stable':{how:['Describe the music or sound in Audio Prompt.','Set Duration in More settings.','Generate.'],
   tips:['Name instruments, tempo and texture: “felt piano, 70 BPM, tape hiss”.','Great for sound effects and beds: “heavy rain on a tin roof, distant thunder”.','Keep a negative prompt like “distortion, clipping” for cleaner output.']},
  '3d-model':{how:['Upload a clear picture of one object or character.','Choose Single image, or Turnaround sheet if you have front/side/back views on one image.','Generate. The .glb lands in your mesh output folder and the Gallery’s 3D tab.'],
@@ -4481,7 +4493,7 @@ function comfyMissing(){const v=S.comfyVer;if(!v)return null;return COMFY_NEEDS.
 // one system-stats reader: header VRAM meter, the Outputs drawer, and the ComfyUI version
 async function fetchSystemStats(force){
  try{
-  const r=await fetch(`${getServer()}/system_stats`,{signal:AbortSignal.timeout(5000)});if(!r.ok)throw 0;
+  const r=await fetch(`${getServer()}/api/system_stats`,{signal:AbortSignal.timeout(5000)});if(!r.ok)throw 0;
   const d=await r.json();S.sysStats=d;
   const dev=(d.devices&&d.devices[0])||{};const total=dev.vram_total||0,free=dev.vram_free||0;
   S.vram=total?{used:Math.max(0,total-free),total,name:dev.name||'GPU'}:null;
@@ -4494,7 +4506,7 @@ async function fetchSystemStats(force){
 // Play next — jump the ComfyUI queue (POST /prompt with front:true)
 async function queuePrompt(wf){
  const body={prompt:wf,client_id:S.clientId};if(S.queueFront||(typeof QFRONT!=='undefined'&&QFRONT.has(wf)))body.front=true;
- const r=await fetch(`${getServer()}/prompt`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const r=await fetch(`${getServer()}/api/prompt`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok){const e=await r.json().catch(()=>({}));const list=parseNodeErrors(e);const err=new Error(e.error?.message||'Queue failed');if(list.length)err.queueErrors=list;throw err}
  return r.json();
 }
@@ -4857,8 +4869,8 @@ async function fxAwait(job,timeoutMs,stopFn){
     if(stopFn&&stopFn())return{stopped:true,items:[]};
     if(Date.now()-t0>timeoutMs)return{timeout:true,items:[]};
     if(Date.now()-lastPoll>15000&&job.pid){lastPoll=Date.now();
-      try{const r=await fetch(getServer()+'/history/'+job.pid);const h=await r.json();const e=h&&h[job.pid];
-        if(!e&&!S.promptIds[job.pid]){try{const q=await (await fetch(getServer()+'/queue')).json();const live=[].concat(q.queue_running||[],q.queue_pending||[]).some(r=>r&&r[1]===job.pid);if(!live){delete FX_WAIT[job.pid];return{items:[],cancelled:true}}}catch(_){}}
+      try{const r=await fetch(getServer()+'/api/history/'+job.pid);const h=await r.json();const e=h&&h[job.pid];
+        if(!e&&!S.promptIds[job.pid]){try{const q=await (await fetch(getServer()+'/api/queue')).json();const live=[].concat(q.queue_running||[],q.queue_pending||[]).some(r=>r&&r[1]===job.pid);if(!live){delete FX_WAIT[job.pid];return{items:[],cancelled:true}}}catch(_){}}
         if(e&&e.status&&(e.status.completed||e.status.status_str==='error')){
           const items=[];for(const nid in e.outputs||{})for(const im of (e.outputs[nid].images||[])){const it={type:'image',filename:im.filename,subfolder:im.subfolder||'',fileType:im.type||'output',meta:job.meta,pid:job.pid};addToGallery(it,true);items.push(it)}
           if(FX_WAIT[job.pid]){delete FX_WAIT[job.pid]}
@@ -5065,8 +5077,8 @@ function fxLiveNewSeed(){LIVE.seed=rnd();LIVE.sig='';fxLiveFire()}
 function fxPreviewify(wf){for(const id in wf){const n=wf[id];if(n&&n.class_type==='SaveImage')wf[id]={class_type:'PreviewImage',inputs:{images:n.inputs.images}}}return wf}
 async function fxLiveCancel(){
   const pid=LIVE.pid;LIVE.pid=null;if(!pid)return;
-  try{if(S.execPid===pid)await fetch(getServer()+'/interrupt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt_id:pid})});
-    else await fetch(getServer()+'/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:[pid]})})}catch(_){}
+  try{if(S.execPid===pid)await fetch(getServer()+'/api/interrupt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt_id:pid})});
+    else await fetch(getServer()+'/api/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:[pid]})})}catch(_){}
 }
 async function fxLiveFire(){
   if(!LIVE.on)return;if(!S.connected){LIVE.pid=null;LIVE.err='ComfyUI is offline \u2014 reconnect, then keep typing.';return fxLivePaint()}
@@ -5086,7 +5098,7 @@ async function fxLiveFire(){
     if(seq!==LIVE.seq)return;
     await fxLiveCancel();
     QFRONT.add(wf);S._draft=(S._draft||0)+1;let res;try{res=await queuePrompt(wf)}finally{S._draft--}
-    if(seq!==LIVE.seq||!LIVE.on){const stale=res&&res.prompt_id;if(stale)fetch(getServer()+'/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:[stale]})}).catch(()=>{});return}
+    if(seq!==LIVE.seq||!LIVE.on){const stale=res&&res.prompt_id;if(stale)fetch(getServer()+'/api/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:[stale]})}).catch(()=>{});return}
     LIVE.pid=res&&res.prompt_id;LIVE.t0=performance.now();LIVE.err='';LIVE.prog=0;LIVE.next=v;fxLivePaint();
   }catch(e){LIVE.err=e.message||String(e);fxLivePaint()}
 }
@@ -5261,7 +5273,7 @@ async function nsStart(resume){
 async function nsStop(){
   NS_RT.stop=true;const s=NS.session;
   const pend=(s&&s.takes||[]).filter(t=>t.pid&&!t.file&&!t.err).map(t=>t.pid).filter(p=>p!==S.execPid);
-  if(pend.length)try{await fetch(getServer()+'/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:pend})})}catch(_){}
+  if(pend.length)try{await fetch(getServer()+'/api/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({delete:pend})})}catch(_){}
   pend.forEach(p=>{if(S.promptIds[p])finishPrompt(p,true)});
   showToast('Stopping after the current render','info');
 }
@@ -5471,7 +5483,7 @@ function lcNewSeed(){LC.seed=rnd();_lcSave();LC.dirty=true;lcPump();_lcPaintOut(
 async function _lcUpload(canvas,name){
   const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
   const fd=new FormData();fd.append('image',blob,name);fd.append('overwrite','true');fd.append('type','input');
-  const r=await fetch(getServer()+'/upload/image',{method:'POST',body:fd});if(!r.ok)throw new Error('upload failed ('+r.status+')');
+  const r=await fetch(getServer()+'/api/upload/image',{method:'POST',body:fd});if(!r.ok)throw new Error('upload failed ('+r.status+')');
   const j=await r.json();return j.subfolder?j.subfolder+'/'+j.name:j.name;
 }
 // one draft in flight; the next one starts from whatever the canvas is when this one lands
@@ -5493,7 +5505,7 @@ async function lcPump(){
     LC.pid=res&&res.prompt_id;LC.t0=performance.now();LC.snap=comp;LC.used={mod:mod.id,v,strength:LC.strength,w,h};
     _lcPaintOut();
     clearTimeout(LC.guard);LC.guard=setTimeout(()=>{if(LC.busy){const stuck=LC.pid;LC.busy=false;LC.pid=null;LC.dirty=true;LC.err='No answer from ComfyUI — trying again';
-      if(stuck)fetch(getServer()+(S.execPid===stuck?'/interrupt':'/queue'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S.execPid===stuck?{prompt_id:stuck}:{delete:[stuck]})}).catch(()=>{});
+      if(stuck)fetch(getServer()+(S.execPid===stuck?'/api/interrupt':'/api/queue'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S.execPid===stuck?{prompt_id:stuck}:{delete:[stuck]})}).catch(()=>{});
       _lcPaintOut();lcPump()}},90000);
   }catch(e){LC.busy=false;LC.err=e.message||String(e);_lcPaintOut()}
 }
@@ -5740,7 +5752,7 @@ function _qolRescue(pid,item){
   el.classList.add('open');
   el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{el.classList.remove('open');const a=b.dataset.a;
     try{
-      if(a==='free'){await fetch(getServer()+'/free',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unload_models:true,free_memory:true})});await new Promise(r=>setTimeout(r,1200));await _qolRequeue(wf,item,'retry')}
+      if(a==='free'){await fetch(getServer()+'/api/free',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unload_models:true,free_memory:true})});await new Promise(r=>setTimeout(r,1200));await _qolRequeue(wf,item,'retry')}
       else if(a==='small'){await _qolRequeue(_qolShrink(wf,0.75),item,'smaller')}
       else if(a==='low'&&mod){if(!S.lowVram)toggleLowVram();await _qolRequeue(buildWorkflow(mod,item.meta&&item.meta.params||{}),item,'low VRAM')}
       showToast('Queued again','success');
@@ -5792,7 +5804,7 @@ async function qolSkip(){
   const it=(S.queue||[])[0];if(!it)return;const pid=it.promptId;
   try{let ok=false;
     if(pid){try{const r=await fetch(getServer()+'/api/jobs/'+encodeURIComponent(pid)+'/cancel',{method:'POST'});ok=r.ok}catch(_){}}
-    if(!ok)await fetch(getServer()+'/interrupt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pid?{prompt_id:pid}:{})});
+    if(!ok)await fetch(getServer()+'/api/interrupt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pid?{prompt_id:pid}:{})});
     showToast('Skipped '+(it.name||'that one')+((S.queue||[]).length>1?' — the rest carry on':''),'success');
   }catch(e){showToast('Couldn’t skip: '+e.message,'error')}
 }
@@ -5817,9 +5829,9 @@ async function _qolRecover(){
   while(QOL_REC.list.length&&Date.now()-t0<3*3600e3){
     for(const p of QOL_REC.list.slice()){
       if(S.promptIds[p.promptId]){QOL_REC.list=QOL_REC.list.filter(x=>x!==p);continue}
-      try{const h=await (await fetch(getServer()+'/history/'+encodeURIComponent(p.promptId))).json();const e=h&&h[p.promptId];
+      try{const h=await (await fetch(getServer()+'/api/history/'+encodeURIComponent(p.promptId))).json();const e=h&&h[p.promptId];
         if(e&&e.status&&(e.status.completed||e.status.status_str==='error')){got+=_qolAddOutputs(e.outputs,p.meta,p.promptId);QOL_REC.list=QOL_REC.list.filter(x=>x!==p);continue}
-        if(!e){const q=await (await fetch(getServer()+'/queue')).json();const live=[].concat(q.queue_running||[],q.queue_pending||[]).some(r=>r&&r[1]===p.promptId);
+        if(!e){const q=await (await fetch(getServer()+'/api/queue')).json();const live=[].concat(q.queue_running||[],q.queue_pending||[]).some(r=>r&&r[1]===p.promptId);
           if(!live)QOL_REC.list=QOL_REC.list.filter(x=>x!==p)}
       }catch(_){}
     }
@@ -5829,9 +5841,9 @@ async function _qolRecover(){
 }
 setInterval(()=>{if(S.connected&&!QOL_REC.started&&QOL_REC.list.length)_qolRecover()},1500);
 async function _qolReconcile(){for(const q of (S.queue||[]).slice()){const pid=q.promptId;if(!pid||!S.promptIds[pid])continue;
-  try{const h=await (await fetch(getServer()+'/history/'+encodeURIComponent(pid))).json();const e=h&&h[pid];
+  try{const h=await (await fetch(getServer()+'/api/history/'+encodeURIComponent(pid))).json();const e=h&&h[pid];
     if(e&&e.status&&(e.status.completed||e.status.status_str==='error')){_qolAddOutputs(e.outputs,q.meta,pid);finishPrompt(pid,e.status.status_str==='error');continue}
-    if(!e){const qq=await (await fetch(getServer()+'/queue')).json();if(![].concat(qq.queue_running||[],qq.queue_pending||[]).some(r=>r&&r[1]===pid))finishPrompt(pid,true)}}catch(_){}}}
+    if(!e){const qq=await (await fetch(getServer()+'/api/queue')).json();if(![].concat(qq.queue_running||[],qq.queue_pending||[]).some(r=>r&&r[1]===pid))finishPrompt(pid,true)}}catch(_){}}}
 const _qolCW=connectWS;connectWS=function(){const r=_qolCW.apply(this,arguments);if((S.queue||[]).length)setTimeout(_qolReconcile,300);return r};
 
 // ── ? opens the shortcuts ──
@@ -6090,7 +6102,7 @@ function _lrUserSave(){try{localStorage.setItem('i2hub_loratrig',JSON.stringify(
 const LR_JUNK=/^(1girl|1boy|solo|looking at viewer|simple background|white background|realistic|photo|best quality|masterpiece|high quality|highres|absurdres)$/i;
 async function _lrFetchMeta(name){
   if(LR_META[name])return LR_META[name];LR_META[name]={words:[],loading:true};
-  try{const r=await fetch(getServer()+'/view_metadata/loras?filename='+encodeURIComponent(name));const md=r.ok?await r.json():{};
+  try{const r=await fetch(getServer()+'/api/view_metadata/loras?filename='+encodeURIComponent(name));const md=r.ok?await r.json():{};
     let words=[];const tp=md['modelspec.trigger_phrase']||md['trigger_phrase']||md['ss_trigger_words'];
     if(tp)words=String(tp).split(/,\s*/).filter(Boolean);
     if(!words.length&&md.ss_tag_frequency){try{const f=typeof md.ss_tag_frequency==='string'?JSON.parse(md.ss_tag_frequency):md.ss_tag_frequency;const c={};for(const ds in f)for(const t in f[ds])c[t.trim()]=(c[t.trim()]||0)+f[ds][t];
@@ -6905,7 +6917,7 @@ function renderSettingsTab(){
 async function refreshAssets(msg){
   if(msg){showToast(msg,'success');return}
   try{
-    const r=await fetch(`${getServer()}/history?max_items=40`);
+    const r=await fetch(`${getServer()}/api/history?max_items=40`);
     if(!r.ok){showToast('Connect to ComfyUI to scan for assets','error');return}
     const h=await r.json();const found=[];
     for(const[,d]of Object.entries(h))for(const[,o]of Object.entries(d.outputs||{}))Object.keys(o).forEach(k=>{const a=o[k];if(Array.isArray(a))a.forEach(it=>{if(it&&it.filename&&/\.(glb|gltf|obj|ply|splat)$/i.test(it.filename))found.push(it.filename)})});
@@ -7611,12 +7623,12 @@ async function _stageAwaitPrompt(pid,timeoutMs){ // poll /history until the prom
   if(!pid)return null;const t0=Date.now();
   while(Date.now()-t0<(timeoutMs||180000)){
     await new Promise(r=>setTimeout(r,1200));
-    try{const r=await fetch(`${getServer()}/history/${pid}`);if(r.ok){const h=await r.json();const e=h[pid];
+    try{const r=await fetch(`${getServer()}/api/history/${pid}`);if(r.ok){const h=await r.json();const e=h[pid];
       if(e&&e.outputs){for(const nid in e.outputs){const im=e.outputs[nid].images;if(im&&im.length)return im[0]}}}}catch(_){}}
   return null;
 }
 async function _stageReupload(out){ // pull a generated frame from /view → re-upload into input dir for the stitch
-  const url=`${getServer()}/view?filename=${encodeURIComponent(out.filename)}&subfolder=${encodeURIComponent(out.subfolder||'')}&type=${out.type||'output'}`;
+  const url=`${getServer()}/api/view?filename=${encodeURIComponent(out.filename)}&subfolder=${encodeURIComponent(out.subfolder||'')}&type=${out.type||'output'}`;
   const r=await fetch(url);if(!r.ok)throw new Error('Could not fetch rendered frame');const b=await r.blob();
   return await uploadImage(new File([b],'stage_out_'+out.filename.replace(/[^a-z0-9_.-]/gi,'_'),{type:b.type||'image/png'}));
 }
@@ -8057,7 +8069,7 @@ function processFile(file,mid){
       const max=384,sc=Math.min(1,max/Math.max(img.width,img.height));
       const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      S.uploadedFiles[mid]={file,dataUrl:c.toDataURL('image/jpeg',0.85),comfyName:null};
+      S.uploadedFiles[mid]={file,dataUrl:c.toDataURL('image/jpeg',0.85),comfyName:null,w:img.naturalWidth,h:img.naturalHeight};
       renderModule(String(mid).split('::')[0]);
     };
     img.onerror=()=>{S.uploadedFiles[mid]={file,dataUrl:e.target.result,comfyName:null};renderModule(String(mid).split('::')[0])};
@@ -8076,7 +8088,8 @@ function useAsSource(idx,targetMid){
     reader.onload=e=>{
       // FIX: comfyName stays null — output files don't live in ComfyUI's input dir, so the
       // image must be re-uploaded on the next Generate (the old code skipped the upload and broke LoadImage)
-      S.uploadedFiles[mid]={file,dataUrl:e.target.result,comfyName:null};
+      const _ui=S.uploadedFiles[mid]={file,dataUrl:e.target.result,comfyName:null};
+      const _im=new Image();_im.onload=()=>{_ui.w=_im.naturalWidth;_ui.h=_im.naturalHeight};_im.src=e.target.result;
       if(S.activeModule===mid)saveFormValues(mod); // keep edits on screen before the mode switch
       _toImageMode(mod);
       if(targetMid&&S.activeModule!==mid)selectModule(mid);else renderModule(mid);
@@ -8136,7 +8149,7 @@ try{const lb=document.getElementById('lightbox');if(lb&&lb.classList.contains('v
   if(!silent&&S.activeModule)renderModule(S.activeModule);
 }
 function updateGenCount(){const c=document.getElementById('genCount');if(c){const imgs=S.gallery.filter(g=>g.type==='image').length;const vids=S.gallery.filter(g=>g.type==='video').length;c.textContent=imgs+' img'+(vids?' · '+vids+' vid':'')}}
-async function clearGallery(){if(S.gallery.length&&!confirm('Clear the output gallery and ComfyUI run history? Generated files stay on disk — this only clears the lists.'))return;S.gallery=[];updateGenCount();try{await fetch(`${getServer()}/history`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clear:true})})}catch(_){}if(S.activeModule)renderModule(S.activeModule);renderFlow()}
+async function clearGallery(){if(S.gallery.length&&!confirm('Clear the output gallery and ComfyUI run history? Generated files stay on disk — this only clears the lists.'))return;S.gallery=[];updateGenCount();try{await fetch(`${getServer()}/api/history`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clear:true})})}catch(_){}if(S.activeModule)renderModule(S.activeModule);renderFlow()}
 
 // ── LIGHTBOX (with prev/next + download, video stops on close) ──
 function openLB(idx){
@@ -8407,7 +8420,7 @@ function saveState(){
   put('i2hub_prompthistory',JSON.stringify(S.promptHistory));
   put('i2hub_gallery',JSON.stringify(S.gallery));
   const uploads={};
-  for(const[k,v]of Object.entries(S.uploadedFiles)){if(v&&v.dataUrl&&v.dataUrl.length<=600000)uploads[k]={dataUrl:v.dataUrl,comfyName:v.comfyName}}
+  for(const[k,v]of Object.entries(S.uploadedFiles)){if(v&&v.dataUrl&&v.dataUrl.length<=600000)uploads[k]={dataUrl:v.dataUrl,comfyName:v.comfyName,w:v.w,h:v.h}}
   put('i2hub_uploads',JSON.stringify(uploads));
   if(full&&!S._fullWarned){S._fullWarned=true;showToast('Browser storage is full — some settings won’t be kept. Clear old renders from the Gallery.','error')}
 }
@@ -8417,7 +8430,7 @@ try{
   const saved=localStorage.getItem('i2hub_gallery');if(saved)S.gallery=JSON.parse(saved);
   const savedForms=localStorage.getItem('i2hub_forms');if(savedForms)S.formValues=JSON.parse(savedForms);
   const savedUploads=localStorage.getItem('i2hub_uploads');
-  if(savedUploads){const up=JSON.parse(savedUploads);for(const[k,v]of Object.entries(up)){if(v&&v.dataUrl)S.uploadedFiles[k]={file:null,dataUrl:v.dataUrl,comfyName:v.comfyName}}}
+  if(savedUploads){const up=JSON.parse(savedUploads);for(const[k,v]of Object.entries(up)){if(v&&v.dataUrl)S.uploadedFiles[k]={file:null,dataUrl:v.dataUrl,comfyName:v.comfyName,w:v.w,h:v.h}}}
   const lastMod=localStorage.getItem('i2hub_activeModule');if(lastMod)S.restoreModule=lastMod;
   const paths=localStorage.getItem('i2hub_outputPaths');if(paths)S.outputPaths={...S.outputPaths,...JSON.parse(paths)};
   const srv=localStorage.getItem('i2hub_server');if(srv)document.getElementById('serverUrl').value=srv;
@@ -8603,7 +8616,7 @@ function _midiStop(mod){
  if(mod&&mod.nightShift&&NS_RT.running){nsStop();return midiHud('STOP','Night Shift')}
  if(mod&&mod.episode&&typeof epStop==='function'){try{epStop()}catch(_){}return midiHud('STOP','World Builder')}
  if((S.queue||[]).length){qolSkip();return midiHud('STOP',(S.queue[0]&&S.queue[0].name)||'')}
- if(S.connected){fetch(getServer()+'/interrupt',{method:'POST'}).catch(()=>{})}
+ if(S.connected){fetch(getServer()+'/api/interrupt',{method:'POST'}).catch(()=>{})}
  midiHud('STOP','Nothing in the queue');
 }
 function _midiAgain(){
@@ -8961,8 +8974,8 @@ function _dlAfter(){clearTimeout(DL._at);DL._at=setTimeout(async()=>{if(!S.conne
 window.addEventListener('beforeunload',e=>{if(Object.values(DL.jobs).some(j=>j.state==='running'||j.state==='queued')){e.preventDefault();e.returnValue=''}});
 
 // ════ ComfyUI Manager ════
-async function _dlGet(p,ms){try{const r=await fetch(getServer()+p,{cache:'no-store',signal:AbortSignal.timeout(ms||5000)});return r.ok?r:null}catch(_){return null}}
-async function _dlPost(p,body){return fetch(getServer()+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})})}
+async function _dlGet(p,ms){try{const r=await fetch(getServer()+'/api'+p,{cache:'no-store',signal:AbortSignal.timeout(ms||5000)});return r.ok?r:null}catch(_){return null}}
+async function _dlPost(p,body){return fetch(getServer()+'/api'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})})}
 // api: 'v3' (/manager/…), 'v4l' (4.x with the legacy UI, /v2/… + queue/batch), 'v4' (4.x, /v2/… + queue/task)
 async function dlMgr(force){
  if(DL.mgr!==undefined&&!force)return DL.mgr;
